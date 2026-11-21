@@ -1,0 +1,1158 @@
+{
+  "nav_alloc": [
+    "Allocation",
+    "สัดส่วน"
+  ],
+  "nav_summary": [
+    "Summary",
+    "สรุป"
+  ],
+  "nav_history": [
+    "History data",
+    "ข้อมูลย้อนหลัง"
+  ],
+  "nav_label": [
+    "Result views",
+    "มุมมองผลลัพธ์"
+  ],
+  "band_capital": [
+    "Capital to invest",
+    "เงินลงทุนของคุณ"
+  ],
+  "band_split": [
+    "split into {n} stocks",
+    "แบ่งลง {n} ตัว"
+  ],
+  "band_ready": [
+    "ready to split",
+    "พร้อมแบ่งลงหุ้น"
+  ],
+  "portfolio_label": [
+    "Portfolio",
+    "พอร์ต"
+  ],
+  "settings_title": [
+    "Your settings",
+    "ตั้งค่าของคุณ"
+  ],
+  "theme_dark": [
+    "Dark",
+    "มืด"
+  ],
+  "theme_light": [
+    "Light",
+    "สว่าง"
+  ],
+  "theme_label": [
+    "Switch theme",
+    "สลับธีม"
+  ],
+  "lang_label": [
+    "Language",
+    "ภาษา"
+  ],
+  "run_short": [
+    "Split my money",
+    "แบ่งเงินของฉัน"
+  ],
+  "run_again": [
+    "Run again",
+    "คำนวณใหม่"
+  ],
+  "running": [
+    "Calculating…",
+    "กำลังคำนวณ…"
+  ],
+  "s_validate": [
+    "Checking your inputs",
+    "ตรวจสอบข้อมูลที่กรอก"
+  ],
+  "s_download": [
+    "Downloading prices from Yahoo Finance",
+    "ดาวน์โหลดราคาจาก Yahoo Finance"
+  ],
+  "s_returns": [
+    "Computing returns and risk",
+    "คำนวณผลตอบแทนและความเสี่ยง"
+  ],
+  "s_solve": [
+    "Finding the two portfolios",
+    "หาสองพอร์ตที่เหมาะสม"
+  ],
+  "compare_title": [
+    "Compare both portfolios",
+    "เทียบสองพอร์ต"
+  ],
+  "donuts_title": [
+    "Shares at a glance",
+    "สัดส่วนแบบภาพรวม"
+  ],
+  "export_alloc": [
+    "Download allocation (CSV)",
+    "ดาวน์โหลดสัดส่วน (CSV)"
+  ],
+  "copy_link": [
+    "Copy link to these settings",
+    "คัดลอกลิงก์การตั้งค่านี้"
+  ],
+  "copied": [
+    "Link copied",
+    "คัดลอกลิงก์แล้ว"
+  ],
+  "close": [
+    "Close",
+    "ปิด"
+  ],
+  "add_symbol": [
+    "Add “{sym}”",
+    "เพิ่ม “{sym}”"
+  ],
+  "remove_symbol": [
+    "Remove {sym}",
+    "เอา {sym} ออก"
+  ],
+  "no_match": [
+    "No match in the list. Press Enter to add “{q}”.",
+    "ไม่มีในรายการ กด Enter เพื่อเพิ่ม “{q}”"
+  ],
+  "limited": [
+    "limited data",
+    "ข้อมูลจำกัด"
+  ],
+  "max_reached": [
+    "Maximum {n} assets",
+    "เลือกได้สูงสุด {n} ตัว"
+  ],
+  "capital_label": [
+    "Capital",
+    "เงินลงทุน"
+  ],
+  "currency_label": [
+    "Currency",
+    "สกุลเงิน"
+  ],
+  "of_capital": [
+    "of capital",
+    "ของเงินลงทุน"
+  ],
+  "amount_col": [
+    "Amount",
+    "จำนวนเงิน"
+  ],
+  "weight_col": [
+    "Weight",
+    "สัดส่วน"
+  ],
+  "expected_short": [
+    "expected / yr",
+    "ผลตอบแทนคาดหวัง/ปี"
+  ],
+  "sheet_open": [
+    "Settings",
+    "ตั้งค่า"
+  ],
+  "skip_link": [
+    "Skip to results",
+    "ข้ามไปที่ผลลัพธ์"
+  ],
+  "kpi_title": [
+    "Key numbers",
+    "ตัวเลขสำคัญ"
+  ],
+  "stats_rf_note": [
+    "Sharpe uses a risk-free rate of {rf}.",
+    "อัตราส่วนชาร์ปใช้อัตราผลตอบแทนที่ปราศจากความเสี่ยง {rf}"
+  ],
+  "generic_detail": [
+    "Technical details",
+    "รายละเอียดทางเทคนิค"
+  ],
+  "empty_assets": [
+    "Pick at least 2 assets to start.",
+    "เลือกอย่างน้อย 2 ตัวเพื่อเริ่ม"
+  ],
+  "tip_how_pick": [
+    "How to add a stock",
+    "วิธีเพิ่มหุ้น"
+  ],
+  "tip_rf": [
+    "What is this rate?",
+    "อัตรานี้คืออะไร?"
+  ],
+  "band_edit": [
+    "Change capital",
+    "แก้เงินลงทุน"
+  ],
+  "h2h_title": [
+    "Head to head",
+    "เทียบกันตัวต่อตัว"
+  ],
+  "h2h_sub": [
+    "The same three numbers for both portfolios, side by side.",
+    "ตัวเลขสามตัวเดียวกันของทั้งสองพอร์ต วางเทียบกัน"
+  ],
+  "h2h_better": [
+    "better",
+    "ดีกว่า"
+  ],
+  "h2h_higher": [
+    "higher is better",
+    "ยิ่งสูงยิ่งดี"
+  ],
+  "h2h_lower": [
+    "lower is better",
+    "ยิ่งต่ำยิ่งดี"
+  ],
+  "band_previous": [
+    "previous result: settings changed",
+    "ผลก่อนหน้า: ค่าที่ตั้งเปลี่ยนไปแล้ว"
+  ],
+  "band_computing": [
+    "calculating a new split…",
+    "กำลังคำนวณสัดส่วนใหม่…"
+  ],
+  "band_failed": [
+    "previous result: the last run failed",
+    "ผลก่อนหน้า: การคำนวณล่าสุดไม่สำเร็จ"
+  ],
+  "stale_tag": [
+    "Previous result",
+    "ผลก่อนหน้า"
+  ],
+  "cancel_run": [
+    "Cancel",
+    "ยกเลิก"
+  ],
+  "cap_invalid": [
+    "Enter an amount of at least 1, using digits only (for example 1000000).",
+    "ใส่จำนวนเงินอย่างน้อย 1 เป็นตัวเลขเท่านั้น (เช่น 1000000)"
+  ],
+  "notice_limited": [
+    "{items}: Yahoo Finance has very little price history for this symbol, so a run usually fails. Remove it if that happens.",
+    "{items}: Yahoo Finance มีราคาย้อนหลังของตัวนี้น้อยมาก มักคำนวณไม่สำเร็จ ถ้าเกิดขึ้นให้เอาออก"
+  ],
+  "donut_caveat": [
+    "Based on past prices, not a promise.",
+    "คำนวณจากราคาในอดีต ไม่ใช่คำสัญญา"
+  ],
+  "fx_summary": [
+    "Rate {fx} ฿ per $1",
+    "อัตรา {fx} บาทต่อ $1"
+  ],
+  "fx_change": [
+    "Change",
+    "เปลี่ยน"
+  ],
+  "more_summary": [
+    "Period and risk-free rate",
+    "ช่วงเวลาและอัตราผลตอบแทนปลอดความเสี่ยง"
+  ],
+  "years_n": [
+    "{n} yrs",
+    "{n} ปี"
+  ],
+  "cta_run_hint": [
+    "Check the settings, then press <b>Split my money</b>.",
+    "ตรวจค่าที่ตั้งไว้ แล้วกด <b>แบ่งเงินของฉัน</b>"
+  ],
+  "btn_remove_pick": [
+    "Remove {tk} and pick another asset",
+    "เอา {tk} ออกแล้วเลือกหุ้นเพิ่ม"
+  ],
+  "fx_invalid": [
+    "Enter a rate between 1 and 200, for example 35 or 36.50.",
+    "ใส่อัตราระหว่าง 1 ถึง 200 เช่น 35 หรือ 36.50"
+  ],
+  "copy_link_short": [
+    "Copy link",
+    "คัดลอกลิงก์"
+  ],
+  "capsule_shows": [
+    "The bar shows {name}",
+    "แถบแสดงพอร์ต{name}"
+  ],
+  "cap_err_min": [
+    "Enter an amount of at least 1, for example 1,000,000.",
+    "ใส่จำนวนเงินอย่างน้อย 1 เช่น 1,000,000"
+  ],
+  "cap_err_decimal": [
+    "Use a dot for decimals, for example 1.5 (a comma separates thousands).",
+    "ใช้จุดสำหรับทศนิยม เช่น 1.5 (ลูกน้ำใช้คั่นหลักพัน)"
+  ],
+  "cap_err_format": [
+    "Commas go every three digits, for example 1,000,000, or leave them out.",
+    "ลูกน้ำต้องคั่นทุก 3 หลัก เช่น 1,000,000 หรือไม่ใส่ก็ได้"
+  ],
+  "cap_err_digits": [
+    "Use digits only, for example 1000000 or 1,000,000.",
+    "ใช้ตัวเลขเท่านั้น เช่น 1000000 หรือ 1,000,000"
+  ],
+  "notice_unknown": [
+    "{items}: not in our list, so the name can't be checked. It works if Yahoo Finance knows this symbol; check the spelling.",
+    "{items}: ไม่อยู่ในรายชื่อของเรา จึงตรวจชื่อให้ไม่ได้ ใช้ได้ถ้า Yahoo Finance รู้จักชื่อย่อนี้ ตรวจตัวสะกดอีกครั้ง"
+  ],
+  "add_symbol_unlisted": [
+    "Add “{sym}” (not in our list)",
+    "เพิ่ม “{sym}” (ไม่อยู่ในรายชื่อ)"
+  ],
+  "cmp_phone_note": [
+    "Showing {name}. Switch portfolio in the bar above; the full side-by-side table needs a wider screen.",
+    "แสดง {name} สลับพอร์ตได้ที่แถบด้านบน ตารางเทียบสองพอร์ตเต็มต้องใช้จอที่กว้างขึ้น"
+  ],
+  "band_failed_none": [
+    "the last run didn't go through",
+    "คำนวณครั้งล่าสุดไม่สำเร็จ"
+  ],
+  "band_pick": [
+    "pick a portfolio to see the split",
+    "เลือกพอร์ตเพื่อดูการแบ่งเงิน"
+  ],
+  "pf_pick_desc": [
+    "Two ways to split the same money. Neither is a recommendation.",
+    "สองวิธีแบ่งเงินก้อนเดียวกัน ไม่ใช่คำแนะนำว่าควรเลือกแบบไหน"
+  ],
+  "choose_title": [
+    "Choose a portfolio",
+    "เลือกพอร์ต"
+  ],
+  "choose_lead": [
+    "Two ways to split your money. Pick one to see the amount for each stock.",
+    "แบ่งเงินได้สองแบบ เลือกแบบหนึ่งเพื่อดูจำนวนเงินของหุ้นแต่ละตัว"
+  ],
+  "choose_ret": [
+    "Past avg return / yr",
+    "ผลตอบแทนเฉลี่ยในอดีต/ปี"
+  ],
+  "choose_vol": [
+    "Price swings / yr",
+    "ราคาแกว่ง/ปี"
+  ],
+  "choose_n": [
+    "Stocks used",
+    "จำนวนหุ้นที่ใช้"
+  ],
+  "choose_cta": [
+    "See this split",
+    "ดูการแบ่งเงินแบบนี้"
+  ],
+  "choose_note": [
+    "Both come from the same past prices; neither is advice. You can switch any time in the bar above.",
+    "ทั้งสองแบบคำนวณจากราคาในอดีตชุดเดียวกัน ไม่ใช่คำแนะนำการลงทุน สลับได้ทุกเมื่อที่แถบด้านบน"
+  ],
+  "donut_center_l1": [
+    "past average",
+    "เฉลี่ยในอดีต"
+  ],
+  "donut_center_l2": [
+    "return / yr",
+    "ผลตอบแทน/ปี"
+  ],
+  "pp_unit": [
+    "% pts",
+    "จุด%"
+  ],
+  "exact_show": [
+    "Show the exact table",
+    "ดูตารางตัวเลขแบบละเอียด"
+  ],
+  "footer_credit": [
+    "Built with React, FastAPI, yfinance, SciPy and Plotly",
+    "สร้างด้วย React, FastAPI, yfinance, SciPy และ Plotly"
+  ],
+  "coach_run": [
+    "When your settings look right, press here to split your money.",
+    "ตั้งค่าเสร็จแล้ว กดปุ่มนี้เพื่อแบ่งเงินได้เลย"
+  ],
+  "gs1": [
+    "Pick at least 2 stocks in Your settings.",
+    "เลือกหุ้นอย่างน้อย 2 ตัวในส่วนตั้งค่าของคุณ"
+  ],
+  "gs2": [
+    "Type how much money you want to invest.",
+    "ใส่จำนวนเงินที่อยากลงทุน"
+  ],
+  "gs3": [
+    "Press Split my money, then pick one of the two ways to split it.",
+    "กดแบ่งเงินของฉัน แล้วเลือกหนึ่งในสองวิธีแบ่งเงิน"
+  ],
+  "rows_all": [
+    "Show all {n} days",
+    "แสดงทั้งหมด {n} วัน"
+  ],
+  "rows_less": [
+    "Show the latest {n} days only",
+    "แสดงเฉพาะ {n} วันล่าสุด"
+  ],
+  "cmp_phone_title": [
+    "{name}: exact amounts",
+    "{name}: จำนวนเงินละเอียด"
+  ],
+  "th_s_ret": [
+    "Expected return / yr",
+    "ผลตอบแทนคาดหวัง/ปี"
+  ],
+  "th_s_vol": [
+    "Volatility / yr",
+    "ความผันผวน/ปี"
+  ],
+  "th_s_sharpe": [
+    "Sharpe ratio",
+    "ชาร์ป"
+  ],
+  "table_scroll_hint": [
+    "Swipe the table sideways to see every stock.",
+    "เลื่อนตารางไปด้านข้างเพื่อดูหุ้นทุกตัว"
+  ],
+  "terms_label": [
+    "What do these terms mean?",
+    "คำเหล่านี้หมายถึงอะไร"
+  ],
+  "terms_text": [
+    "Expected return / yr: the average yearly gain in past prices (Markowitz's term; not a forecast). Volatility / yr: how much the price swung in a year; higher means bumpier. Sharpe ratio: return above the risk-free rate for each unit of volatility; higher means more return for the risk taken.",
+    "ผลตอบแทนคาดหวัง/ปี: ผลตอบแทนเฉลี่ยต่อปีจากราคาในอดีต (เป็นศัพท์ของ Markowitz ไม่ใช่การคาดการณ์) · ความผันผวน/ปี: ราคาแกว่งขึ้นลงมากแค่ไหนในหนึ่งปี ยิ่งสูงยิ่งผันผวน · อัตราส่วนชาร์ป: ผลตอบแทนส่วนที่เกินอัตราปลอดความเสี่ยงต่อความผันผวน 1 หน่วย ยิ่งสูงยิ่งได้ผลตอบแทนคุ้มความเสี่ยง"
+  ],
+  "cmp_delta_note": [
+    "Δ = {a} − {b}, in percentage points.",
+    "ส่วนต่าง = {a} − {b} หน่วยเป็นจุดเปอร์เซ็นต์"
+  ],
+  "legend_more": [
+    "+{n} more",
+    "+อีก {n} ตัว"
+  ],
+  "donut_center_short": [
+    "expected / yr",
+    "คาดหวัง/ปี"
+  ],
+  "intro_doc_title": [
+    "PortfolioLab: split your money across stocks, to the exact baht",
+    "PortfolioLab: แบ่งเงินลงหุ้นแต่ละตัว ได้ตัวเลขเป๊ะทุกบาท"
+  ],
+  "intro_nav_label": [
+    "Page sections",
+    "ส่วนต่างๆ ของหน้า"
+  ],
+  "intro_nav_what": [
+    "What it does",
+    "ทำอะไรได้"
+  ],
+  "intro_nav_who": [
+    "Who it's for",
+    "เหมาะกับใคร"
+  ],
+  "intro_nav_how": [
+    "How it works",
+    "ใช้งานอย่างไร"
+  ],
+  "intro_nav_faq": [
+    "Questions",
+    "คำถามที่พบบ่อย"
+  ],
+  "intro_hero_title": [
+    "Split your money across stocks, to the exact baht",
+    "แบ่งเงินลงหุ้นแต่ละ⁠ตัว ได้ตัวเลขเป๊ะทุกบาท"
+  ],
+  "intro_hero_lead": [
+    "Pick the stocks you like and how much you want to invest. PortfolioLab uses Harry Markowitz's Nobel-winning method on past prices to show two ways to split your money, and exactly how much goes into each stock.",
+    "เลือกหุ้นที่สนใจกับจำนวนเงินที่อยากลงทุน PortfolioLab ใช้วิธีของ Harry Markowitz ที่ได้รางวัลโนเบล กับราคาในอดีต เพื่อเสนอวิธีแบ่งเงิน 2 แบบ และบอกว่าหุ้นแต่ละตัวควรได้เงินเท่าไรแบบเป๊ะๆ"
+  ],
+  "intro_cta_start": [
+    "Get started",
+    "เริ่มใช้งาน"
+  ],
+  "intro_fact_free": [
+    "Free",
+    "ใช้ฟรี"
+  ],
+  "intro_fact_nosignup": [
+    "No sign-up",
+    "ไม่ต้องสมัครสมาชิก"
+  ],
+  "intro_fact_lang": [
+    "Thai and English",
+    "ภาษาไทยและอังกฤษ"
+  ],
+  "intro_demo_label": [
+    "Example: how a capital splits into stocks",
+    "ตัวอย่าง: เงินก้อนเดียวแบ่งลงหุ้นแต่ละตัวอย่างไร"
+  ],
+  "intro_demo_if": [
+    "If you invest",
+    "ถ้าคุณลงทุน"
+  ],
+  "intro_demo_capital": [
+    "Example capital",
+    "เงินลงทุนตัวอย่าง"
+  ],
+  "intro_demo_total": [
+    "In this example, it adds up to exactly",
+    "ในตัวอย่างนี้ รวมกันได้พอดี"
+  ],
+  "intro_demo_zero": [
+    "In this example, {items} get 0% in {name}.",
+    "ในตัวอย่างนี้ {items} ได้ 0% ในพอร์ต{name}"
+  ],
+  "intro_demo_note": [
+    "Example from real past prices, {start} to {end}. Not advice, not a forecast.",
+    "ตัวอย่างจากราคาจริงในอดีต {start} ถึง {end} ไม่ใช่คำแนะนำและไม่ใช่การคาดการณ์"
+  ],
+  "intro_what_title": [
+    "What it does",
+    "ทำอะไรได้บ้าง"
+  ],
+  "intro_what_lead": [
+    "It turns a list of stocks and an amount of money into a clear plan you can read in a minute.",
+    "เปลี่ยนรายชื่อหุ้นกับจำนวนเงิน ให้เป็นแผนแบ่งเงินที่อ่านเข้าใจได้ในนาทีเดียว"
+  ],
+  "intro_f1_title": [
+    "Two ways to split, and you choose",
+    "แบ่งเงินได้ 2 แบบ คุณเป็นคนเลือก"
+  ],
+  "intro_f1_body": [
+    "Max Sharpe aims for the most return for each unit of risk; Min Variance aims for the smallest price swings. You see both side by side and pick the one that fits you. Neither is a recommendation.",
+    "พอร์ตชาร์ปสูงสุดเน้นผลตอบแทนต่อความเสี่ยงให้มากที่สุด ส่วนพอร์ตเสี่ยงต่ำสุดเน้นให้ราคาแกว่งน้อยที่สุด คุณเห็นทั้งสองแบบเทียบกัน แล้วเลือกแบบที่เหมาะกับตัวเอง ไม่มีแบบไหนเป็นคำแนะนำ"
+  ],
+  "intro_f2_title": [
+    "Exact amounts in baht and dollars",
+    "จำนวนเงินเป๊ะ ทั้งบาทและดอลลาร์"
+  ],
+  "intro_f2_body": [
+    "Not just percentages: every stock gets an amount you can act on, and the amounts always add up to the money you typed, down to the satang.",
+    "ไม่ใช่แค่เปอร์เซ็นต์ หุ้นแต่ละตัวได้จำนวนเงินที่เอาไปใช้ได้จริง และยอดรวมเท่ากับเงินที่คุณกรอกพอดีถึงหลักสตางค์"
+  ],
+  "intro_f2_caption": [
+    "{name} portfolio at ฿1,000,000 (example)",
+    "พอร์ต{name} ที่เงินลงทุน ฿1,000,000 (ตัวอย่าง)"
+  ],
+  "intro_f3_title": [
+    "Honest about what the numbers are",
+    "บอกตรงๆ ว่าตัวเลขคืออะไร"
+  ],
+  "intro_f3_body": [
+    "Every figure comes from past prices and says so. Change a setting and the old result greys out with a \"Previous result\" tag until you run it again, so you never mistake old numbers for current ones.",
+    "ทุกตัวเลขมาจากราคาในอดีต และบอกไว้ชัดเจน ถ้าเปลี่ยนค่าที่ตั้งไว้ ผลเดิมจะจางลงพร้อมป้าย \"ผลก่อนหน้า\" จนกว่าจะคำนวณใหม่ คุณจะไม่เผลอใช้ตัวเลขเก่า"
+  ],
+  "intro_f4_title": [
+    "Want to dig deeper?",
+    "อยากเจาะลึกกว่านี้?"
+  ],
+  "intro_f4_a": [
+    "Price history chart",
+    "กราฟราคาย้อนหลัง"
+  ],
+  "intro_f4_b": [
+    "How stocks move together",
+    "หุ้นเคลื่อนไหวไปด้วยกันแค่ไหน"
+  ],
+  "intro_f4_c": [
+    "Per-stock statistics",
+    "สถิติของหุ้นแต่ละตัว"
+  ],
+  "intro_f4_d": [
+    "CSV download",
+    "ดาวน์โหลด CSV"
+  ],
+  "intro_f4_e": [
+    "Share your setup as a link",
+    "แชร์การตั้งค่าเป็นลิงก์"
+  ],
+  "intro_who_title": [
+    "Who it's for, and who it isn't",
+    "เหมาะกับใคร และไม่เหมาะกับใคร"
+  ],
+  "intro_for_head": [
+    "A good fit if you are",
+    "เหมาะกับคุณ ถ้าคุณเป็น"
+  ],
+  "intro_for_1_t": [
+    "New to investing",
+    "มือใหม่หัดลงทุน"
+  ],
+  "intro_for_1_b": [
+    "You want to see what \"spreading your risk\" means with your own stocks and your own amount, in plain words.",
+    "อยากเห็นว่า \"การกระจายความเสี่ยง\" หน้าตาเป็นอย่างไร กับหุ้นและเงินของตัวเอง ด้วยภาษาที่เข้าใจง่าย"
+  ],
+  "intro_for_2_t": [
+    "An early investor",
+    "นักลงทุนที่เพิ่งเริ่ม"
+  ],
+  "intro_for_2_b": [
+    "You already have stocks in mind and want clear numbers for how much to put in each, instead of guessing.",
+    "มีหุ้นในใจอยู่แล้ว และอยากได้ตัวเลขชัดๆ ว่าควรใส่ตัวละเท่าไร แทนการเดา"
+  ],
+  "intro_for_3_t": [
+    "Learning or teaching finance",
+    "กำลังเรียนหรือสอนการเงิน"
+  ],
+  "intro_for_3_b": [
+    "You want to see Markowitz's idea work on real prices, with the charts and statistics behind it.",
+    "อยากเห็นแนวคิดของ Markowitz ทำงานกับราคาจริง พร้อมกราฟและสถิติเบื้องหลัง"
+  ],
+  "intro_not_head": [
+    "Not the right tool if you want",
+    "ไม่เหมาะ ถ้าคุณต้องการ"
+  ],
+  "intro_not_1_t": [
+    "Advice on what to buy",
+    "คำแนะนำว่าควรซื้ออะไร"
+  ],
+  "intro_not_1_b": [
+    "It splits the stocks you choose; it never tells you which stocks to pick.",
+    "แอปแบ่งเงินให้หุ้นที่คุณเลือกเอง ไม่ได้บอกว่าควรเลือกหุ้นตัวไหน"
+  ],
+  "intro_not_2_t": [
+    "Buy and sell signals",
+    "สัญญาณซื้อขาย"
+  ],
+  "intro_not_2_b": [
+    "There is no timing, no alerts, no trading.",
+    "ไม่มีการจับจังหวะ ไม่มีแจ้งเตือน และไม่มีการซื้อขาย"
+  ],
+  "intro_not_3_t": [
+    "Guaranteed returns",
+    "ผลตอบแทนที่การันตี"
+  ],
+  "intro_not_3_b": [
+    "Past prices describe the past; the future can be very different.",
+    "ราคาในอดีตบอกได้แค่อดีต อนาคตอาจต่างไปมาก"
+  ],
+  "intro_not_4_t": [
+    "A replacement for an adviser",
+    "สิ่งที่ใช้แทนที่ปรึกษาการเงิน"
+  ],
+  "intro_not_4_b": [
+    "It doesn't know your goals, debts, taxes or timeline.",
+    "แอปไม่รู้เป้าหมาย หนี้สิน ภาษี หรือระยะเวลาลงทุนของคุณ"
+  ],
+  "intro_how_title": [
+    "How it works",
+    "ใช้งานอย่างไร"
+  ],
+  "intro_step_1_t": [
+    "Pick your stocks",
+    "เลือกหุ้น"
+  ],
+  "intro_step_1_b": [
+    "Search by name or symbol: US and Thai stocks, ETFs, indices, even crypto. At least two.",
+    "ค้นหาด้วยชื่อหรือชื่อย่อ ได้ทั้งหุ้นสหรัฐฯ หุ้นไทย ETF ดัชนี หรือคริปโต อย่างน้อย 2 ตัว"
+  ],
+  "intro_step_2_t": [
+    "Enter your money",
+    "ใส่จำนวนเงิน"
+  ],
+  "intro_step_2_b": [
+    "In baht or dollars. The defaults (5 years of prices, 4% risk-free rate) are fine to start with.",
+    "เป็นบาทหรือดอลลาร์ก็ได้ ค่าเริ่มต้น (ราคาย้อนหลัง 5 ปี อัตราปลอดความเสี่ยง 4%) ใช้เริ่มต้นได้เลย"
+  ],
+  "intro_step_3_t": [
+    "Choose one of two splits",
+    "เลือกวิธีแบ่งเงิน 1 ใน 2 แบบ"
+  ],
+  "intro_step_3_b": [
+    "Press Split my money, compare the two portfolios, pick one and read the amount for each stock.",
+    "กดแบ่งเงินของฉัน เทียบสองพอร์ต เลือกหนึ่งแบบ แล้วดูจำนวนเงินของหุ้นแต่ละตัว"
+  ],
+  "intro_mk_q": [
+    "What is Markowitz's method, in plain words?",
+    "วิธีของ Markowitz คืออะไร อธิบายแบบง่ายๆ"
+  ],
+  "intro_mk_a": [
+    "<p>Stocks don't all rise and fall together. When one drops, another may hold steady. Harry Markowitz showed in 1952 that mixing stocks in the right proportions can give you more return for the same amount of ups and downs, or the same return with fewer ups and downs. He later won the Nobel Prize for it.</p><p>PortfolioLab looks at how your chosen stocks moved over the past years, then calculates the mix with the best return per unit of risk (Max Sharpe) and the mix with the smallest swings (Min Variance). It is a way to think about balance, not a prediction.</p>",
+    "<p>หุ้นแต่ละตัวไม่ได้ขึ้นลงพร้อมกันเสมอ บางตัวตก อีกตัวอาจนิ่ง Harry Markowitz แสดงไว้ตั้งแต่ปี 1952 ว่าการผสมหุ้นในสัดส่วนที่เหมาะสม จะได้ผลตอบแทนมากขึ้นในระดับความผันผวนเท่าเดิม หรือได้ผลตอบแทนเท่าเดิมโดยแกว่งน้อยลง และต่อมาเขาได้รับรางวัลโนเบลจากแนวคิดนี้</p><p>PortfolioLab ดูว่าหุ้นที่คุณเลือกเคลื่อนไหวอย่างไรในช่วงหลายปีที่ผ่านมา แล้วคำนวณสัดส่วนที่ได้ผลตอบแทนต่อความเสี่ยงดีที่สุด (ชาร์ปสูงสุด) และสัดส่วนที่ราคาแกว่งน้อยที่สุด (เสี่ยงต่ำสุด) เป็นเครื่องมือช่วยคิดเรื่องความสมดุล ไม่ใช่การทำนายอนาคต</p>"
+  ],
+  "intro_trust_label": [
+    "About the data",
+    "เกี่ยวกับข้อมูล"
+  ],
+  "intro_trust_1_k": [
+    "Real prices",
+    "ราคาจริง"
+  ],
+  "intro_trust_1_v": [
+    "Daily adjusted closing prices from Yahoo Finance.",
+    "ราคาปิดรายวันแบบปรับแล้ว จาก Yahoo Finance"
+  ],
+  "intro_trust_2_k": [
+    "Past, not future",
+    "อดีต ไม่ใช่อนาคต"
+  ],
+  "intro_trust_2_v": [
+    "Every result is labelled as coming from past prices.",
+    "ทุกผลลัพธ์บอกไว้ว่ามาจากราคาในอดีต"
+  ],
+  "intro_trust_3_k": [
+    "Free, no account",
+    "ฟรี ไม่ต้องมีบัญชี"
+  ],
+  "intro_trust_3_v": [
+    "Saved in your link and your browser. No account, nothing tied to you.",
+    "เก็บไว้ในลิงก์และเบราว์เซอร์ของคุณ ไม่มีบัญชี ไม่มีอะไรผูกกับตัวคุณ"
+  ],
+  "intro_trust_4_k": [
+    "Open method",
+    "วิธีคำนวณเปิดเผย"
+  ],
+  "intro_trust_4_v": [
+    "Mean-variance optimisation, the textbook approach.",
+    "ใช้การหาค่าเหมาะสมแบบ Mean-Variance ตามตำรา"
+  ],
+  "intro_faq_title": [
+    "Questions people ask",
+    "คำถามที่พบบ่อย"
+  ],
+  "intro_faq_1_q": [
+    "Is this financial advice?",
+    "นี่เป็นคำแนะนำการลงทุนไหม?"
+  ],
+  "intro_faq_1_a": [
+    "No. It's an educational tool that shows what a classic method suggests for the stocks you picked, based on past prices. Decide with your own judgement, and talk to a licensed adviser if you need advice.",
+    "ไม่ใช่ นี่เป็นเครื่องมือเพื่อการศึกษา ที่แสดงว่าวิธีคลาสสิกแนะนำสัดส่วนอย่างไรกับหุ้นที่คุณเลือก โดยอิงราคาในอดีต การตัดสินใจเป็นของคุณ และถ้าต้องการคำแนะนำ ควรปรึกษาที่ปรึกษาการเงินที่มีใบอนุญาต"
+  ],
+  "intro_faq_2_q": [
+    "Where do the prices come from?",
+    "ราคามาจากไหน?"
+  ],
+  "intro_faq_2_a": [
+    "From Yahoo Finance: daily closing prices adjusted for splits and dividends, over the period you choose (5 years by default).",
+    "จาก Yahoo Finance เป็นราคาปิดรายวันที่ปรับตามการแตกหุ้นและเงินปันผลแล้ว ตามช่วงเวลาที่คุณเลือก (ค่าเริ่มต้น 5 ปี)"
+  ],
+  "intro_faq_3_q": [
+    "Can I use Thai stocks?",
+    "ใช้กับหุ้นไทยได้ไหม?"
+  ],
+  "intro_faq_3_a": [
+    "Yes. Type the symbol with .BK, for example PTT.BK or CPALL.BK. Very new listings or some indices may have too little history to calculate; the app warns you before you run.",
+    "ได้ พิมพ์ชื่อย่อตามด้วย .BK เช่น PTT.BK หรือ CPALL.BK หุ้นที่เพิ่งเข้าตลาดหรือดัชนีบางตัวอาจมีประวัติราคาไม่พอให้คำนวณ แอปจะเตือนก่อนกดคำนวณ"
+  ],
+  "intro_faq_4_q": [
+    "Why can a stock get 0%?",
+    "ทำไมหุ้นบางตัวได้ 0%?"
+  ],
+  "intro_faq_4_a": [
+    "Because, on past prices, the mix was already balanced without it: adding it would not have improved return per risk (or lowered swings). It is not a verdict on the company.",
+    "เพราะเมื่อดูจากราคาในอดีต พอร์ตสมดุลอยู่แล้วโดยไม่ต้องใช้ตัวนั้น การใส่เพิ่มไม่ได้ช่วยให้ผลตอบแทนต่อความเสี่ยงดีขึ้น (หรือไม่ได้ช่วยให้แกว่งน้อยลง) ไม่ได้แปลว่าบริษัทนั้นไม่ดี"
+  ],
+  "intro_faq_5_q": [
+    "Does it cost anything or keep my data?",
+    "เสียเงินไหม หรือเก็บข้อมูลของฉันไหม?"
+  ],
+  "intro_faq_5_a": [
+    "It's free and has no accounts. Your settings are saved in the page link (so you can share them) and in your own browser. To calculate, the server receives the stock symbols and dates you chose, nothing that identifies you.",
+    "ใช้ฟรี และไม่มีระบบบัญชีผู้ใช้ ค่าที่ตั้งเก็บไว้ในลิงก์ของหน้า (เพื่อให้แชร์ได้) และในเบราว์เซอร์ของคุณ ตอนคำนวณ เซิร์ฟเวอร์ได้รับแค่ชื่อหุ้นและช่วงวันที่ที่คุณเลือก ไม่มีข้อมูลที่ระบุตัวคุณ"
+  ],
+  "intro_close_title": [
+    "See how your money would split",
+    "ลองดูว่าเงินของคุณจะแบ่งอย่างไร"
+  ],
+  "intro_close_lead": [
+    "It takes about a minute. The app opens with an example portfolio you can change.",
+    "ใช้เวลาประมาณหนึ่งนาที แอปเปิดมาพร้อมพอร์ตตัวอย่างที่เปลี่ยนได้ตามใจ"
+  ],
+  "intro_demo_tag": [
+    "Example · real past prices",
+    "ตัวอย่าง · ราคาจริงในอดีต"
+  ],
+  "intro_hero_lead_short": [
+    "Pick stocks and an amount. See two ways to split it, and exactly how much goes into each stock.",
+    "เลือกหุ้นกับจำนวนเงิน แล้วดูวิธีแบ่งเงิน 2 แบบ พร้อมจำนวนเงินของหุ้นแต่ละตัวแบบเป๊ะๆ"
+  ],
+  "intro_flow_search": [
+    "Search…",
+    "ค้นหา…"
+  ],
+  "intro_f3_change": [
+    "After you change a setting:",
+    "หลังจากเปลี่ยนค่าที่ตั้งไว้:"
+  ],
+  "intro_demo_picked": [
+    "Stocks picked in this example ({n}):",
+    "หุ้นที่เลือกในตัวอย่างนี้ ({n} ตัว):"
+  ],
+  "nav_plan": [
+    "My plan",
+    "แผนของฉัน"
+  ],
+  "plan_title": [
+    "My plan: try your own mix",
+    "แผนของฉัน: ลองจัดพอร์ตเอง"
+  ],
+  "plan_sub": [
+    "Type how much you'd put into each stock. You'll see where such a mix could go, as a range, not a promise.",
+    "พิมพ์ว่าจะใส่เงินในหุ้นแต่ละตัวเท่าไร แล้วดูว่าพอร์ตแบบนี้อาจไปทางไหน แสดงเป็นช่วง ไม่ใช่คำสัญญา"
+  ],
+  "plan_start_from": [
+    "Or fill in for me:",
+    "หรือให้ช่วยเติม:"
+  ],
+  "plan_preset_even": [
+    "Equal split",
+    "แบ่งเท่าๆ กัน"
+  ],
+  "plan_amount_for": [
+    "Amount for {tk}",
+    "จำนวนเงินของ {tk}"
+  ],
+  "plan_total": [
+    "This plan's capital",
+    "เงินต้นของแผนนี้"
+  ],
+  "plan_years": [
+    "Look ahead",
+    "ดูล่วงหน้า"
+  ],
+  "plan_dca": [
+    "Add money every month",
+    "ลงเงินเพิ่มทุกเดือน"
+  ],
+  "plan_monthly": [
+    "Each month",
+    "เดือนละ"
+  ],
+  "plan_stepup": [
+    "Increase the monthly amount every year",
+    "เพิ่มเงินรายเดือนทุกปี"
+  ],
+  "plan_stepup_unit": [
+    "Increase by",
+    "เพิ่มเป็น"
+  ],
+  "plan_unit_baht": [
+    "Baht",
+    "บาท"
+  ],
+  "plan_unit_dollar": [
+    "Dollars",
+    "ดอลลาร์"
+  ],
+  "plan_stepup_value": [
+    "Yearly increase",
+    "เพิ่มปีละ"
+  ],
+  "plan_stepup_hint": [
+    "per year, from year 2",
+    "ต่อปี เริ่มปีที่ 2"
+  ],
+  "plan_empty": [
+    "Type how much you would put into at least one stock, or let \"Or fill in for me\" split your capital. The range appears here.",
+    "พิมพ์จำนวนเงินที่จะใส่อย่างน้อยหนึ่งตัว หรือกด \"หรือให้ช่วยเติม\" ให้แบ่งเงินลงทุนให้ แล้วช่วงความเป็นไปได้จะขึ้นตรงนี้"
+  ],
+  "plan_chart_title": [
+    "Where this plan could be over {span}",
+    "แผนนี้อาจไปถึงไหนใน {span}"
+  ],
+  "plan_chart_aria": [
+    "Cautious view, after {n} years: middle {mid}, from {lo} to {hi} in 8 of 10 cases; money put in {paid}",
+    "แบบระวังไว้ก่อน เมื่อครบ {n} ปี: กรณีกลาง {mid} และอยู่ระหว่าง {lo} ถึง {hi} ใน 8 จาก 10 กรณี เงินที่ใส่ {paid}"
+  ],
+  "plan_hist": [
+    "As history went",
+    "ตามอดีต"
+  ],
+  "plan_cautious": [
+    "Cautious",
+    "ระวังไว้ก่อน"
+  ],
+  "plan_hist_short": [
+    "history",
+    "ตามอดีต"
+  ],
+  "plan_cautious_short": [
+    "cautious",
+    "ระวังไว้ก่อน"
+  ],
+  "plan_paid": [
+    "Money you put in",
+    "เงินที่ใส่จริง"
+  ],
+  "plan_band_note": [
+    "Darker band = the middle half of outcomes; lighter = 8 in 10.",
+    "แถบเข้ม = ครึ่งกลางของผลลัพธ์ แถบอ่อน = 8 ใน 10 กรณี"
+  ],
+  "plan_kpi_mid": [
+    "Middle case",
+    "กรณีกลาง"
+  ],
+  "plan_kpi_bad": [
+    "Bad case (1 in 10)",
+    "กรณีแย่ (1 ใน 10)"
+  ],
+  "plan_kpi_loss": [
+    "Ends below money put in*",
+    "จบต่ำกว่าเงินที่ใส่*"
+  ],
+  "plan_paid_total": [
+    "Total you would put in over {span}:",
+    "เงินที่ใส่รวมตลอด {span}:"
+  ],
+  "plan_cmp_title": [
+    "Your plan next to the two formula portfolios",
+    "แผนของคุณ เทียบกับสองพอร์ตตามสูตร"
+  ],
+  "plan_assumption": [
+    "Assumption",
+    "สมมติฐาน"
+  ],
+  "plan_col_plan": [
+    "Plan",
+    "แผน"
+  ],
+  "plan_mine": [
+    "My plan",
+    "แผนของฉัน"
+  ],
+  "plan_cmp_caption": [
+    "All three start with the same money and the same monthly additions, over {span}, so only the mix differs.",
+    "ทั้งสามแผนเริ่มด้วยเงินเท่ากันและลงเพิ่มเท่ากันตลอด {span} จึงต่างกันแค่สัดส่วนหุ้น"
+  ],
+  "plan_map_title": [
+    "Return against risk (as history went)",
+    "ผลตอบแทนเทียบความเสี่ยง (ตามอดีต)"
+  ],
+  "plan_map_caption": [
+    "Higher means more past return, further right means bigger price swings. Being below or right of the formula portfolios is expected and is not a verdict on your plan.",
+    "ยิ่งสูงยิ่งได้ผลตอบแทนในอดีตมาก ยิ่งไปทางขวายิ่งราคาแกว่งมาก การที่แผนของคุณอยู่ต่ำกว่าหรือขวากว่าพอร์ตตามสูตรเป็นเรื่องปกติ ไม่ได้ตัดสินว่าแผนของคุณดีหรือไม่ดี"
+  ],
+  "plan_map_x": [
+    "Volatility per year (risk)",
+    "ความผันผวนต่อปี (ความเสี่ยง)"
+  ],
+  "plan_map_y": [
+    "Expected return / yr (past)",
+    "ผลตอบแทนคาดหวัง/ปี (อดีต)"
+  ],
+  "plan_as_title": [
+    "Read this before trusting any number here",
+    "อ่านก่อนเชื่อตัวเลขในหน้านี้"
+  ],
+  "plan_as_1": [
+    "This is an illustration from past prices, not a forecast, a promise or advice.",
+    "นี่คือภาพจำลองจากราคาในอดีต ไม่ใช่การคาดการณ์ คำสัญญา หรือคำแนะนำ"
+  ],
+  "plan_as_2": [
+    "\"As history went\" assumes each stock keeps its past average return. \"Cautious\" pulls each stock's return halfway toward 7% a year, a long-run market level. Price swings and how stocks move together stay as in the past.",
+    "\"ตามอดีต\" สมมติว่าหุ้นแต่ละตัวได้ผลตอบแทนเฉลี่ยเท่าอดีต \"ระวังไว้ก่อน\" ดึงผลตอบแทนของแต่ละตัวมาครึ่งทางเข้าหา 7% ต่อปี ซึ่งเป็นระดับตลาดระยะยาว ส่วนความผันผวนและความสัมพันธ์ระหว่างหุ้นใช้ตามอดีต"
+  ],
+  "plan_as_3": [
+    "Thousands of possible paths are simulated month by month; the bands show where most of them end. Real markets have sharper crashes than this model shows.",
+    "จำลองเส้นทางที่เป็นไปได้หลายพันเส้นทีละเดือน แถบแสดงว่าส่วนใหญ่จบที่ไหน ตลาดจริงตกแรงกว่าที่แบบจำลองนี้แสดงได้"
+  ],
+  "plan_as_4": [
+    "Fees, taxes, inflation and exchange-rate changes are not included. The mix is assumed to be rebalanced back to your amounts' proportions.",
+    "ไม่รวมค่าธรรมเนียม ภาษี เงินเฟ้อ และการเปลี่ยนแปลงของอัตราแลกเปลี่ยน และสมมติว่าปรับสัดส่วนกลับให้เท่าเดิมเสมอ"
+  ],
+  "plan_as_5": [
+    "The two formula portfolios are not recalculated here; this tab only shows where a chosen mix could go.",
+    "หน้านี้ไม่ได้คำนวณสองพอร์ตตามสูตรใหม่ แค่แสดงว่าสัดส่วนที่เลือกอาจไปทางไหน"
+  ],
+  "plan_span_one": [
+    "1 year",
+    "1 ปี"
+  ],
+  "plan_span_many": [
+    "{n} years",
+    "{n} ปี"
+  ],
+  "plan_start_from_total": [
+    "Re-split this capital as:",
+    "แบ่งเงินต้นนี้ใหม่แบบ:"
+  ],
+  "plan_undo": [
+    "Undo",
+    "ย้อนกลับ"
+  ],
+  "plan_err_number": [
+    "Numbers only, e.g. 50,000",
+    "ใช้ตัวเลขเท่านั้น เช่น 50,000"
+  ],
+  "plan_err_max": [
+    "At most {max} per field",
+    "สูงสุด {max} ต่อช่อง"
+  ],
+  "plan_err_pct_max": [
+    "Between 0 and 100%",
+    "ใส่ได้ 0–100%"
+  ],
+  "plan_dropped": [
+    "{items} is no longer in the latest calculation, so it isn't counted in this plan.",
+    "{items} ไม่อยู่ในผลคำนวณล่าสุดแล้ว จึงไม่ได้นับรวมในแผนนี้"
+  ],
+  "plan_dropped_clear": [
+    "Remove from plan",
+    "เอาออกจากแผน"
+  ],
+  "plan_live": [
+    "Middle case after {span}",
+    "กรณีกลางเมื่อครบ {span}"
+  ],
+  "plan_empty_title": [
+    "Start by typing an amount",
+    "เริ่มจากพิมพ์จำนวนเงิน"
+  ],
+  "plan_cautious_long": [
+    "Cautious (each stock pulled halfway to 7%/yr)",
+    "ระวังไว้ก่อน (ดึงแต่ละตัวครึ่งทางเข้าหา 7%/ปี)"
+  ],
+  "plan_axis_years": [
+    "Years",
+    "ปี"
+  ],
+  "plan_col_mid": [
+    "Middle case",
+    "กรณีกลาง"
+  ],
+  "plan_col_bad": [
+    "Bad case (1 in 10)",
+    "กรณีแย่ (1 ใน 10)"
+  ],
+  "plan_col_loss": [
+    "Ends below what you put in",
+    "จบต่ำกว่าเงินที่ใส่"
+  ],
+  "plan_fitted": [
+    "The two formula portfolios were chosen using this same past data, so they look better here, especially \"as history went\", than they would going forward.",
+    "สองพอร์ตตามสูตรถูกเลือกจากข้อมูลอดีตชุดนี้เอง จึงดูดีกว่าที่น่าจะเป็นในอนาคต โดยเฉพาะในแบบ \"ตามอดีต\""
+  ],
+  "plan_as_6": [
+    "The two formula portfolios were picked using the same past data shown here, which flatters them in any comparison with a mix you chose yourself.",
+    "สองพอร์ตตามสูตรถูกเลือกจากข้อมูลอดีตชุดเดียวกับที่ใช้ในหน้านี้ จึงได้เปรียบเสมอเมื่อเทียบกับสัดส่วนที่คุณเลือกเอง"
+  ],
+  "plan_band_note_capital": [
+    "settings capital is {v}",
+    "เงินลงทุนในหน้าตั้งค่าคือ {v}"
+  ],
+  "plan_pending": [
+    "Press Enter or leave the field to apply",
+    "กด Enter หรือออกจากช่องเพื่อใช้ค่านี้"
+  ],
+  "plan_err_using": [
+    "Still using {v} until this is fixed.",
+    "ยังใช้ {v} อยู่จนกว่าจะแก้"
+  ],
+  "plan_err_using_zero": [
+    "Counted as 0 until this is fixed.",
+    "นับเป็น 0 จนกว่าจะแก้"
+  ],
+  "plan_clear": [
+    "Clear amounts",
+    "ล้างจำนวนเงิน"
+  ],
+  "plan_stepup_need": [
+    "Set a monthly amount first.",
+    "ใส่เงินลงทุนรายเดือนก่อน"
+  ],
+  "plan_err_pct_number": [
+    "Numbers only, e.g. 5",
+    "ใช้ตัวเลขเท่านั้น เช่น 5"
+  ],
+  "plan_kpis_head": [
+    "After {span}",
+    "เมื่อครบ {span}"
+  ],
+  "plan_loss_foot": [
+    "*before inflation",
+    "*ก่อนหักเงินเฟ้อ"
+  ],
+  "plan_as_7": [
+    "For a US stock held in baht, the exchange rate can move the result too; the range here doesn't include that.",
+    "หุ้นสหรัฐที่ถือเป็นเงินบาทยังขึ้นลงตามค่าเงินได้อีก ช่วงในหน้านี้ไม่ได้รวมส่วนนั้น"
+  ],
+  "plan_band_label": [
+    "Middle case after {span} · cautious view",
+    "กรณีกลางเมื่อครบ {span} · แบบระวังไว้ก่อน"
+  ],
+  "plan_band_label_empty": [
+    "My plan",
+    "แผนของฉัน"
+  ],
+  "plan_band_sub": [
+    "8 in 10 cases: {lo} – {hi} · you put in {paid}",
+    "8 ใน 10 กรณี: {lo} – {hi} · เงินที่ใส่ {paid}"
+  ],
+  "plan_band_sub_empty": [
+    "Type amounts below and the middle case shows here.",
+    "พิมพ์จำนวนเงินด้านล่าง แล้วกรณีกลางจะขึ้นตรงนี้"
+  ],
+  "plan_band_empty": [
+    "Type an amount",
+    "พิมพ์จำนวนเงิน"
+  ],
+  "plan_band_edit": [
+    "Edit plan amounts",
+    "แก้จำนวนเงินในแผน"
+  ],
+  "plan_stale": [
+    "Your settings changed since this result was calculated (assets, dates or risk-free rate), so the plan uses old numbers.",
+    "คุณเปลี่ยนค่าหลังจากคำนวณผลนี้แล้ว (หุ้น ช่วงวันที่ หรืออัตราผลตอบแทนปลอดความเสี่ยง) แผนนี้จึงยังใช้ตัวเลขเก่า"
+  ],
+  "plan_recalc": [
+    "Recalculate",
+    "คำนวณใหม่"
+  ],
+  "plan_howto": [
+    "Switch above to see the other view. It's a range of outcomes, not a forecast.",
+    "กดสลับด้านบนเพื่อดูอีกมุมมอง เป็นช่วงความเป็นไปได้ ไม่ใช่การพยากรณ์"
+  ],
+  "plan_howto_link": [
+    "What this assumes",
+    "ข้อสมมติที่ใช้"
+  ],
+  "plan_cmp_hint": [
+    "Same money, same additions: only the mix differs",
+    "เงินเท่ากัน ลงเพิ่มเท่ากัน ต่างกันแค่สัดส่วน"
+  ],
+  "plan_as_more": [
+    "Show {n} more",
+    "ดูอีก {n} ข้อ"
+  ],
+  "plan_lbl_good": [
+    "Good case",
+    "กรณีดี"
+  ],
+  "plan_lbl_mid": [
+    "Middle case",
+    "กรณีกลาง"
+  ],
+  "plan_lbl_bad": [
+    "Bad case",
+    "กรณีแย่"
+  ],
+  "plan_lbl_paid": [
+    "You put in",
+    "เงินที่ใส่"
+  ],
+  "plan_lbl_good_s": [
+    "Good",
+    "ดี"
+  ],
+  "plan_lbl_mid_s": [
+    "Middle",
+    "กลาง"
+  ],
+  "plan_lbl_bad_s": [
+    "Bad",
+    "แย่"
+  ],
+  "plan_lbl_paid_s": [
+    "Put in",
+    "ใส่"
+  ],
+  "plan_cautious_note": [
+    "Cautious: each stock's past return pulled halfway to 7%/yr.",
+    "ระวังไว้ก่อน: ดึงผลตอบแทนในอดีตของแต่ละตัวครึ่งทางเข้าหา 7%/ปี"
+  ],
+  "plan_hist_note": [
+    "As history went: each stock keeps its past average return.",
+    "ตามอดีต: หุ้นแต่ละตัวได้ผลตอบแทนเฉลี่ยเท่าที่ผ่านมา"
+  ],
+  "plan_chart_aria_hist": [
+    "As-history-went view, after {n} years: middle {mid}, from {lo} to {hi} in 8 of 10 cases; money put in {paid}",
+    "แบบตามอดีต เมื่อครบ {n} ปี: กรณีกลาง {mid} และอยู่ระหว่าง {lo} ถึง {hi} ใน 8 จาก 10 กรณี เงินที่ใส่ {paid}"
+  ],
+  "plan_cmp_view": [
+    "Showing the {v} view (switch it on the chart above).",
+    "แสดงแบบ{v} (สลับได้ที่กราฟด้านบน)"
+  ],
+  "plan_lines_note": [
+    "8 in 10 outcomes end between the good and bad case lines.",
+    "8 ใน 10 กรณีจบระหว่างเส้นกรณีดีกับกรณีแย่"
+  ]
+}

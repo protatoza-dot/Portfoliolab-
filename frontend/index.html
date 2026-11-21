@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Split your money across stocks, to the exact baht. PortfolioLab uses Markowitz mean-variance optimisation on past prices to show two ways to split your capital. Free, Thai and English. Educational tool, not financial advice." />
+    <meta name="theme-color" content="#4338ca" />
+    <title>PortfolioLab</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Prompt for words; Anuphan for figures (its digits are tabular, Prompt's are proportional) -->
+    <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script>
+      // Apply the saved or system theme before first paint (no flash). Storage can be blocked: fall back silently.
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem("pl-theme"); } catch (e) {}
+        if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", t);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,246 @@
+{
+  "stale_banner": [
+    "Your settings changed since this result was calculated (assets, dates or risk-free rate). Press <b>Split my money</b> to update it.",
+    "คุณเปลี่ยนค่าหลังจากคำนวณผลนี้แล้ว (หุ้น ช่วงวันที่ หรืออัตราผลตอบแทนปลอดความเสี่ยง) กด <b>แบ่งเงินของฉัน</b> เพื่ออัปเดตผล"
+  ],
+  "g1_b": [
+    "In <b>Your settings</b>, search by ticker or company name (e.g. <b>MSFT</b>, <b>NVDA</b>, <b>SPY</b>) and press <b>Enter</b> or click to add it. Any other symbol (e.g. <b>SPCX</b>, <b>PTT.BK</b>) can be typed in the same box. Click × on a tag to remove it.",
+    "ในส่วน <b>ตั้งค่าของคุณ</b> พิมพ์ค้นหาด้วยชื่อย่อหรือชื่อบริษัท (เช่น <b>MSFT</b>, <b>NVDA</b>, <b>SPY</b>) แล้วกด <b>Enter</b> หรือคลิกเพื่อเพิ่ม ชื่อย่ออื่น ๆ (เช่น <b>SPCX</b>, <b>PTT.BK</b>) พิมพ์ในช่องเดียวกันได้เลย กด × ที่ป้ายเพื่อเอาออก"
+  ],
+  "g3_t": [
+    "Press “Split my money”",
+    "กดปุ่ม “แบ่งเงินของฉัน”"
+  ],
+  "g3_b": [
+    "Press <b>Split my money</b> at the bottom of your settings (or Ctrl+Enter). The app downloads the prices and splits your capital into the two portfolios.",
+    "กดปุ่ม <b>แบ่งเงินของฉัน</b> ที่ด้านล่างของการตั้งค่า (หรือกด Ctrl+Enter) ระบบจะดึงราคาหุ้นแล้วแบ่งเงินลงทุนของคุณเป็นสองพอร์ต"
+  ],
+  "g4_b": [
+    "<ul class='guide-list'><li><b>Allocation</b> &mdash; how much to put into each stock, in baht and dollars, for the <b>Max Sharpe Ratio</b> portfolio (best risk-adjusted return) and the <b>Min Variance</b> portfolio (smallest price swings; it does not guarantee your capital).</li><li><b>Summary</b> &mdash; expected return, volatility (risk) and the Sharpe Ratio of both portfolios.</li><li><b>History data</b> &mdash; growth charts, correlations and daily closing prices.</li></ul>",
+    "<ul class='guide-list'><li><b>สัดส่วน</b> &mdash; ควรลงเงินในหุ้นแต่ละตัวเท่าไร เป็นบาทและดอลลาร์ ทั้ง<b>พอร์ตอัตราส่วนชาร์ปสูงสุด</b> (คุ้มค่าที่สุดเมื่อเทียบกับความเสี่ยง) และ<b>พอร์ตความเสี่ยงต่ำที่สุด</b> (มูลค่าพอร์ตแกว่งน้อยที่สุด ไม่ได้รับประกันเงินต้น)</li><li><b>สรุป</b> &mdash; ผลตอบแทนคาดหวัง ความเสี่ยง และอัตราส่วนชาร์ปของสองพอร์ต</li><li><b>ข้อมูลย้อนหลัง</b> &mdash; กราฟการเติบโต ความสัมพันธ์ระหว่างหุ้น และราคาปิดรายวัน</li></ul>"
+  ],
+  "g_note": [
+    "For educational purposes only &mdash; not financial advice.",
+    "เพื่อการศึกษาเท่านั้น &mdash; ไม่ใช่คำแนะนำในการลงทุน"
+  ],
+  "g_start": [
+    "Get started",
+    "เริ่มใช้งาน"
+  ],
+  "card1_p": [
+    "Search and pick two or more stocks in your settings (e.g. AAPL, MSFT, TSLA).",
+    "ค้นหาและเลือกหุ้นอย่างน้อย 2 ตัวในส่วนตั้งค่า (เช่น AAPL, MSFT, TSLA)"
+  ],
+  "pick_hint": [
+    "Search by ticker or company. Not in the list (e.g. SPCX, PTT.BK)? Type the symbol and press Enter.",
+    "ค้นหาด้วยชื่อย่อหรือชื่อบริษัท ถ้าไม่มีในรายการ (เช่น SPCX, PTT.BK) พิมพ์ชื่อย่อแล้วกด Enter"
+  ],
+  "prices_dl": [
+    "Download prices (CSV)",
+    "ดาวน์โหลดราคา (CSV)"
+  ],
+  "page_title": [
+    "PortfolioLab",
+    "PortfolioLab"
+  ],
+  "footer": [
+    "For educational purposes only — not financial advice. Past performance does not guarantee future results.",
+    "เพื่อการศึกษาเท่านั้น ไม่ใช่คำแนะนำในการลงทุน ผลตอบแทนในอดีตไม่ได้รับประกันผลตอบแทนในอนาคต"
+  ],
+  "fx_label": [
+    "Baht per 1 US Dollar (FX rate)",
+    "กี่บาทต่อ 1 ดอลลาร์ (อัตราแลกเปลี่ยน)"
+  ],
+  "alloc_caption": [
+    "Amount = weight × investment capital, converted at the FX rate in your settings. Weights use each asset's own trading currency, with no currency adjustment.",
+    "จำนวนเงิน = สัดส่วน × เงินลงทุน แปลงตามอัตราแลกเปลี่ยนในส่วนตั้งค่า การคำนวณสัดส่วนใช้ผลตอบแทนในสกุลเงินของหุ้นแต่ละตัว โดยไม่ปรับอัตราแลกเปลี่ยน"
+  ],
+  "donuts_title": [
+    "The split at a glance",
+    "สัดส่วนแบบภาพรวม"
+  ],
+  "pf_max_short": [
+    "Max Sharpe",
+    "ชาร์ปสูงสุด"
+  ],
+  "pf_max_main": [
+    "Max Sharpe Ratio",
+    "พอร์ตชาร์ปสูงสุด"
+  ],
+  "limited": [
+    "little data",
+    "ข้อมูลน้อย"
+  ],
+  "cta_heading": [
+    "Your money will split into these stocks",
+    "เงินของคุณจะถูกแบ่งลงหุ้นเหล่านี้"
+  ],
+  "cap_invalid": [
+    "Enter an amount of at least 1, for example 1,000,000.",
+    "ใส่จำนวนเงินอย่างน้อย 1 เช่น 1,000,000"
+  ],
+  "card2_t": [
+    "2 · Set your money and period",
+    "2 · ตั้งเงินลงทุนและช่วงเวลา"
+  ],
+  "card3_t": [
+    "3 · Split my money",
+    "3 · กดแบ่งเงินของฉัน"
+  ],
+  "g2_t": [
+    "Set your capital, period and risk-free rate",
+    "ตั้งเงินลงทุน ช่วงเวลา และอัตราผลตอบแทนปลอดความเสี่ยง"
+  ],
+  "g2_b": [
+    "Type your <b>investment capital</b> in baht or dollars (the exchange rate is under <b>Change</b>). Then open <b>Period and risk-free rate</b> to pick the dates and the return you could earn with no risk &mdash; about <b>4%</b>, similar to a US Treasury yield. The defaults (5 years, 4%) are fine to start with.",
+    "กรอก<b>เงินลงทุน</b>เป็นบาทหรือดอลลาร์ (อัตราแลกเปลี่ยนอยู่ใต้ปุ่ม <b>เปลี่ยน</b>) จากนั้นเปิดแถว <b>ช่วงเวลาและอัตราผลตอบแทนปลอดความเสี่ยง</b> เพื่อเลือกวันที่ และผลตอบแทนที่ได้โดยแทบไม่มีความเสี่ยง &mdash; ประมาณ <b>4%</b> ใกล้เคียงดอกเบี้ยพันธบัตรรัฐบาลสหรัฐฯ ค่าเริ่มต้น (5 ปี, 4%) ใช้เริ่มต้นได้เลย"
+  ],
+  "e_short_history": [
+    "Not enough price history for {tk} in these dates: it has {n} of the {m} trading days each stock needs at minimum. This is common for indices and newly listed stocks.",
+    "{tk} มีราคาย้อนหลังในช่วงวันที่นี้ไม่พอ: มี {n} จาก {m} วันทำการที่หุ้นแต่ละตัวต้องมีอย่างน้อย มักเกิดกับดัชนีหรือหุ้นที่เพิ่งเข้าตลาด"
+  ],
+  "notice_invalid": [
+    "Ignored, not valid symbols: {items}",
+    "ข้ามชื่อย่อที่ไม่ถูกต้อง: {items}"
+  ],
+  "donut_hidden": [
+    "Not drawn (under 0.5% each): {n} more",
+    "ไม่ได้วาด (ต่ำกว่า 0.5% ต่อตัว): อีก {n} ตัว"
+  ],
+  "card2_p": [
+    "Choose the date range and the risk-free rate (the return you could earn with no risk).",
+    "เลือกช่วงเวลาของราคาย้อนหลัง และอัตราผลตอบแทนปลอดความเสี่ยง (ผลตอบแทนที่ได้โดยแทบไม่มีความเสี่ยง)"
+  ],
+  "rf_label": [
+    "Risk-free rate (annual, %)",
+    "อัตราผลตอบแทนปลอดความเสี่ยง (ต่อปี, %)"
+  ],
+  "b_rf": [
+    "Risk-Free Rate {v}",
+    "อัตราผลตอบแทนปลอดความเสี่ยง {v}"
+  ],
+  "kpi_sharpe_tip": [
+    "(Expected return − risk-free rate) ÷ volatility. Risk-free rate used: {rf}.",
+    "(ผลตอบแทนคาดหวัง − อัตราผลตอบแทนปลอดความเสี่ยง) ÷ ความผันผวน อัตราที่ใช้: {rf} ยิ่งสูงยิ่งดี"
+  ],
+  "stats_rf_note": [
+    "Sharpe uses a risk-free rate of {rf}.",
+    "อัตราส่วนชาร์ปใช้อัตราผลตอบแทนปลอดความเสี่ยง {rf}"
+  ],
+  "pf_max_sub": [
+    "Most past return per unit of risk",
+    "ผลตอบแทนต่อความเสี่ยงสูงสุดในอดีต"
+  ],
+  "pf_max_desc": [
+    "Aims for the most return per unit of risk, judged on past prices",
+    "เน้นผลตอบแทนต่อหน่วยความเสี่ยงให้มากที่สุด วัดจากราคาในอดีต"
+  ],
+  "pf_min_sub": [
+    "Smallest past price swings",
+    "ราคาแกว่งน้อยที่สุดในอดีต"
+  ],
+  "pf_min_desc": [
+    "Aims for the smallest overall price swings, judged on past prices",
+    "เน้นให้ราคาพอร์ตแกว่งน้อยที่สุด วัดจากราคาในอดีต"
+  ],
+  "card3_p": [
+    "See the Max Sharpe and Min Variance portfolios and how much to put in each asset.",
+    "ดูพอร์ตชาร์ปสูงสุดและพอร์ตเสี่ยงต่ำที่สุด พร้อมสัดส่วนในแต่ละตัว"
+  ],
+  "step_solve": [
+    "⚙️ Solving the Max Sharpe Ratio and Min Variance portfolios with SLSQP (Sequential Least Squares Programming)…",
+    "⚙️ กำลังหาพอร์ตชาร์ปสูงสุดและพอร์ตเสี่ยงต่ำที่สุด (ด้วยวิธี SLSQP)…"
+  ],
+  "e_maxsharpe": [
+    "Max Sharpe Ratio optimisation failed: {msg}",
+    "คำนวณพอร์ตชาร์ปสูงสุดไม่สำเร็จ: {msg}"
+  ],
+  "kpi_sharpe_sub": [
+    "Extra return per unit of risk",
+    "ผลตอบแทนส่วนเกินต่อความเสี่ยง 1 หน่วย"
+  ],
+  "sum_caption": [
+    "How to compare: a higher Sharpe Ratio means more return for each unit of risk, and lower volatility means smaller price swings. The difference row shows how far apart the two portfolios are.",
+    "วิธีเปรียบเทียบ: อัตราส่วนชาร์ปยิ่งสูงยิ่งดี ส่วนความผันผวนยิ่งต่ำราคายิ่งแกว่งน้อย แถวส่วนต่างแสดงว่าสองพอร์ตต่างกันเท่าไร"
+  ],
+  "am_zero": [
+    "In {name}, these get 0%: {items}. That isn't a verdict on the companies: on past prices this mix was already balanced without them.",
+    "ในพอร์ต{name} ตัวเหล่านี้ได้ 0%: {items} ไม่ได้แปลว่าหุ้นไม่ดี แค่เมื่อดูจากราคาในอดีต พอร์ตนี้สมดุลแล้วโดยไม่ต้องใช้ตัวเหล่านี้"
+  ],
+  "donut_caveat": [
+    "The figure in each ring is the expected return: an average of past prices, not a forecast or a promise.",
+    "ตัวเลขกลางวงคือผลตอบแทนคาดหวัง: ค่าเฉลี่ยจากราคาในอดีต ไม่ใช่การคาดการณ์หรือคำสัญญา"
+  ],
+  "guide_title": [
+    "Welcome to PortfolioLab",
+    "ยินดีต้อนรับสู่ PortfolioLab"
+  ],
+  "guide_intro": [
+    "Three steps. Every setting has a small ⓘ tip if you want the details.",
+    "มีแค่ 3 ขั้นตอน ถ้าอยากรู้รายละเอียด ทุกช่องมีปุ่ม ⓘ อธิบายไว้"
+  ],
+  "pf_min_main": [
+    "Min Variance",
+    "พอร์ตเสี่ยงต่ำสุด"
+  ],
+  "th_delta_short": [
+    "Δ (% pts)",
+    "ส่วนต่าง (จุด%)"
+  ],
+  "th_delta_order": [
+    "{a} − {b}, % pts",
+    "{a} − {b} (จุด%)"
+  ],
+  "choose_note": [
+    "Both come from the same past prices, and neither is advice. Switch any time in the bar above.",
+    "ทั้งสองแบบมาจากราคาในอดีตชุดเดียวกัน ไม่ใช่คำแนะนำ สลับได้ทุกเมื่อที่แถบด้านบน"
+  ],
+  "pf_pick_desc": [
+    "Two ways to split the same money. Neither is a recommendation.",
+    "สองวิธีแบ่งเงินก้อนเดียวกัน ไม่ใช่คำแนะนำ"
+  ],
+  "kpi_ret": [
+    "Expected return / yr",
+    "ผลตอบแทนคาดหวัง/ปี"
+  ],
+  "kpi_ret_sub": [
+    "Average yearly gain in past prices",
+    "ค่าเฉลี่ยต่อปีจากราคาในอดีต"
+  ],
+  "kpi_vol": [
+    "Volatility / yr",
+    "ความผันผวน/ปี"
+  ],
+  "kpi_vol_sub": [
+    "How much prices swung in a year",
+    "ราคาแกว่งขึ้นลงมากแค่ไหนในหนึ่งปี"
+  ],
+  "kpi_sharpe": [
+    "Sharpe ratio",
+    "อัตราส่วนชาร์ป"
+  ],
+  "th_exp_ret": [
+    "Expected return / yr",
+    "ผลตอบแทนคาดหวัง/ปี"
+  ],
+  "th_vol": [
+    "Volatility / yr",
+    "ความผันผวน/ปี"
+  ],
+  "th_sharpe": [
+    "Sharpe ratio",
+    "อัตราส่วนชาร์ป"
+  ],
+  "donut_center_l1": [
+    "expected return",
+    "ผลตอบแทนคาดหวัง"
+  ],
+  "donut_center_l2": [
+    "/ yr · past prices",
+    "ต่อปี · จากอดีต"
+  ],
+  "more_summary": [
+    "Period and risk-free rate",
+    "ช่วงเวลา · อัตราปลอดความเสี่ยง"
+  ]
+}

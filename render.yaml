@@ -1,0 +1,9 @@
+# Render Blueprint: New > Blueprint > connect the repository > Apply.
+services:
+  - type: web
+    name: portfoliolab
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
