@@ -612,8 +612,8 @@ function FanChart({ p, kind, ccy }: { p: Projection; kind: Assumption; ccy: Ccy 
         ))}
         <text x={(pad.l + xEnd) / 2} y={H - 6} textAnchor="middle" className="rmap__axis">{t("plan_axis_years")}</text>
         {/* Lines only (owner decision): good and bad case thin, money put in dashed, middle case thick on top. */}
-        <path d={line("p90")} className="fan__line fan__line--edge" />
-        <path d={line("p10")} className="fan__line fan__line--edge" />
+        <path d={line("p90")} className="fan__line fan__line--edge fan__good" />
+        <path d={line("p10")} className="fan__line fan__line--edge fan__bad" />
         <path d={line("paid")} className="fan__line fan__paid" />
         <path d={line("p50")} className="fan__line fan__mid" />
         {ends.map((e) => (
