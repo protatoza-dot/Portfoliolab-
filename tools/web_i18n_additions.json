@@ -1270,5 +1270,25 @@
   "cta_contact_aria": [
     "Ask a question / contact us (opens a form in a new tab)",
     "ถามข้อสงสัย / ติดต่อเรา (เปิดแบบฟอร์มในแท็บใหม่)"
+  ],
+  "src_title": [
+    "Data source",
+    "ที่มาของข้อมูล"
+  ],
+  "src_body": [
+    "All prices come from Yahoo Finance (fetched with the yfinance library, which is not an official Yahoo or stock exchange service). They are closing prices adjusted for dividends and splits, matching Yahoo's \"Adj Close\" column. Range: {from} to {to}.",
+    "ราคาทั้งหมดมาจาก Yahoo Finance (ดึงผ่านไลบรารี yfinance ซึ่งไม่ใช่บริการทางการของ Yahoo หรือตลาดหลักทรัพย์) เป็นราคาปิดที่ปรับปันผลและการแตกหุ้นแล้ว ตรงกับคอลัมน์ \"Adj Close\" บน Yahoo ช่วงข้อมูล {from} ถึง {to}"
+  ],
+  "src_note": [
+    "Yahoo may revise past prices after dividends or splits, so figures can differ slightly.",
+    "Yahoo อาจปรับราคาย้อนหลังเมื่อมีปันผลหรือแตกหุ้น ตัวเลขจึงอาจต่างกันเล็กน้อย"
+  ],
+  "src_links": [
+    "See each one's price history on Yahoo Finance:",
+    "ดูราคาย้อนหลังของแต่ละตัวบน Yahoo Finance:"
+  ],
+  "src_link_aria": [
+    "See {tk} price history on Yahoo Finance (opens in a new tab)",
+    "ดูราคาย้อนหลังของ {tk} บน Yahoo Finance (เปิดแท็บใหม่)"
   ]
 }

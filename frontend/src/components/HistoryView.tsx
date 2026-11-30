@@ -1,8 +1,9 @@
 import { lazy, Suspense, useState } from "react";
 import { downloadCsv } from "../lib/csv";
 import { useI18n } from "../lib/i18n";
+import { yahooHistoryUrl } from "../lib/source";
 import type { Result } from "../lib/types";
-import { IconDownload } from "./Icons";
+import { IconDownload, IconInfo, IconLink } from "./Icons";
 import { PrevTag } from "./Banners";
 import { Tip } from "./Tip";
 
@@ -130,6 +131,30 @@ export function HistoryView({ result, colors, dark, previous }: Props) {
         )}
         {result.tickers.length > 2 && <p className="caption only-phone">→ {t("table_scroll_hint")}</p>}
         <p className="caption">{t("prices_caption_plain")}</p>
+
+        {/* Where the numbers come from, with one link per symbol to check them on Yahoo itself. */}
+        <aside className="card source-box" aria-labelledby="src-h">
+          <h3 id="src-h" className="source-box__title">
+            <IconInfo size={18} /> {t("src_title")}
+          </h3>
+          <p>{t("src_body", { from: result.firstDay, to: result.lastDay })}</p>
+          <p className="source-box__note">{t("src_note")}</p>
+          <p className="source-box__lead">{t("src_links")}</p>
+          <div className="source-box__links">
+            {result.tickers.map((tk) => (
+              <a
+                key={tk}
+                className="btn btn--ghost btn--sm source-box__link"
+                href={yahooHistoryUrl(tk, result.firstDay, result.lastDay)}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={t("src_link_aria", { tk })}
+              >
+                {tk} <IconLink size={14} />
+              </a>
+            ))}
+          </div>
+        </aside>
       </section>
     </div>
   );

@@ -769,3 +769,13 @@ section > .section-title { margin-bottom: 14px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
 }
+
+/* History: where the prices come from, with a link per symbol to Yahoo Finance's own history page. */
+.source-box { margin-top: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: var(--ink-2); line-height: 1.55; }
+.source-box__title { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 600; color: var(--ink); margin: 0; }
+.source-box__title svg { color: var(--brand); }
+.source-box__note { color: var(--muted); font-size: 13px; }
+.source-box__lead { color: var(--ink); font-weight: 500; margin-top: 4px; }
+.source-box__links { display: flex; flex-wrap: wrap; gap: 8px; }
+.source-box__link { display: inline-flex; align-items: center; gap: 6px; }
+@media (max-width: 720px) { .source-box__link { min-height: 44px; } }

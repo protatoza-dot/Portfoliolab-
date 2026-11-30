@@ -474,5 +474,10 @@
   "plan_yr_note": "\"Likely value\" is the middle of thousands of simulations: half end higher, half end lower. Not a promise.",
   "plan_months_n": "{n} months",
   "cta_contact": "Ask a question / contact us",
-  "cta_contact_aria": "Ask a question / contact us (opens a form in a new tab)"
+  "cta_contact_aria": "Ask a question / contact us (opens a form in a new tab)",
+  "src_title": "Data source",
+  "src_body": "All prices come from Yahoo Finance (fetched with the yfinance library, which is not an official Yahoo or stock exchange service). They are closing prices adjusted for dividends and splits, matching Yahoo's \"Adj Close\" column. Range: {from} to {to}.",
+  "src_note": "Yahoo may revise past prices after dividends or splits, so figures can differ slightly.",
+  "src_links": "See each one's price history on Yahoo Finance:",
+  "src_link_aria": "See {tk} price history on Yahoo Finance (opens in a new tab)"
 }
