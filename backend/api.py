@@ -213,9 +213,13 @@ DIST = Path(os.environ.get("FRONTEND_DIST", Path(__file__).resolve().parent.pare
 if DIST.is_dir():
     app.mount("/assets", StaticFiles(directory=DIST / "assets"), name="assets")
 
+    # index.html names the current hashed bundles, so browsers must revalidate it on every load;
+    # otherwise a heuristically cached copy keeps pointing at the previous deploy's assets.
+    NO_CACHE = {"Cache-Control": "no-cache"}
+
     @app.get("/{path:path}", include_in_schema=False)
     def spa(path: str):
         target = (DIST / path).resolve()
-        if path and target.is_file() and DIST.resolve() in target.parents:
+        if path and target.is_file() and DIST.resolve() in target.parents and target.name != "index.html":
             return FileResponse(target)
-        return FileResponse(DIST / "index.html")
+        return FileResponse(DIST / "index.html", headers=NO_CACHE)
