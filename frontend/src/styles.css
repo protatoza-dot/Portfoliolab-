@@ -596,82 +596,29 @@ section > .section-title { margin-bottom: 14px; }
 .plan-live { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .plan-results { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .plan-empty { padding: 28px; color: var(--ink-2); }
-.plan-chart { padding: 16px 16px 12px; }
-.plan-chart__title { font-weight: 600; margin: 0 4px 6px; }
-/* Charts are drawn at the box's real width (PlanView useWidth), so 12px text stays 12px on every screen. */
-.chart-box { width: 100%; }
-.fan, .rmap { display: block; max-width: 100%; }
-.fan__grid { stroke: var(--line); stroke-width: 1; }
-.fan__tick { font-size: 12px; fill: var(--muted); }
-/* Two assumptions, shown one at a time. Each line has its own hue so beginners read it at a glance:
-   good case green, bad case red, middle case the view colour (indigo = cautious, amber = as history went),
-   money put in dashed ink. Text-colour variants (--*-ink) are darker in light mode for contrast. */
-.fan { --fan-mid: #4f46e5; --fan-good: #16a34a; --fan-bad: #dc2626;
-       --fan-mid-ink: #4338ca; --fan-good-ink: #15803d; --fan-bad-ink: #b91c1c; }
-.fan--hist { --fan-mid: #d97706; --fan-mid-ink: #b45309; }
-[data-theme="dark"] .fan { --fan-mid: #818cf8; --fan-good: #4ade80; --fan-bad: #f87171;
-       --fan-mid-ink: #a5b4fc; --fan-good-ink: #86efac; --fan-bad-ink: #fca5a5; }
-[data-theme="dark"] .fan--hist { --fan-mid: #fbbf24; --fan-mid-ink: #fcd34d; }
-.fan__line { fill: none; stroke-linejoin: round; stroke-linecap: round; }
-.fan__line--edge { stroke-width: 2; }
-.fan__good { stroke: var(--fan-good); }
-.fan__bad { stroke: var(--fan-bad); }
-.fan__mid { stroke: var(--fan-mid); stroke-width: 3.25; }
-/* End labels: each line names itself in its own colour, with its final figure. */
-.fan__end-text { font-size: 12px; fill: var(--ink-2); }
-.fan__end-k { fill: var(--muted); font-weight: 600; }
-.fan__end--good .fan__end-k { fill: var(--fan-good-ink); }
-.fan__end--bad .fan__end-k { fill: var(--fan-bad-ink); }
-.fan__end--mid .fan__end-text { font-weight: 700; fill: var(--ink); }
-.fan__end--mid .fan__end-k { fill: var(--fan-mid-ink); }
-.fan__end-tick { fill: none; stroke-width: 1.25; }
-.fan__end--good .fan__end-tick { stroke: var(--fan-good); }
-.fan__end--bad .fan__end-tick { stroke: var(--fan-bad); }
-.fan__end--mid .fan__end-tick { stroke: var(--fan-mid); }
-.fan__end--paid .fan__end-tick { stroke: var(--ink); opacity: 0.75; }
-.plan-chart__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-bottom: 6px; }
-.plan-chart__head .plan-chart__title { margin: 0 4px; }
-.plan-chart__head .seg__btn { display: inline-flex; align-items: center; gap: 6px; }
-.plan-chart__note { margin: 4px 4px 0; }
-.plan-cmp__view { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--ink-2); margin-bottom: 10px; }
-.fan__paid { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 5 4; opacity: 0.75; }
-.plan-key { display: inline-block; width: 18px; height: 10px; border-radius: 3px; }
-.plan-key--hist { background: color-mix(in srgb, #d97706 40%, transparent); box-shadow: inset 0 -2px 0 #b45309; }
-[data-theme="dark"] .plan-key--hist { background: color-mix(in srgb, #f59e0b 45%, transparent); box-shadow: inset 0 -2px 0 #fcd34d; }
-.plan-key--cautious { background: color-mix(in srgb, #4f46e5 40%, transparent); box-shadow: inset 0 -2px 0 #4338ca; }
-[data-theme="dark"] .plan-key--cautious { background: color-mix(in srgb, #818cf8 45%, transparent); box-shadow: inset 0 -2px 0 #a5b4fc; }
-.plan-key--sm { width: 12px; height: 8px; vertical-align: 1px; }
-.plan-kpis__head { grid-column: 1 / -1; font-weight: 600; color: var(--ink); margin: 0 2px -4px; }
-.plan-foot { font-size: 12px; color: var(--muted); margin-left: 6px; }
-.plan-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.plan-kpi { padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
-.plan-kpi__label { font-size: 13px; color: var(--muted); font-weight: 500; }
-/* Value first, its assumption as a small line under it (never squeezed into a wrapping side column). */
-.plan-kpi__pair { display: flex; flex-direction: column; gap: 0; }
-.plan-kpi__v { font-weight: 700; font-size: 19px; white-space: nowrap; }
-.plan-kpi__v--cautious { color: var(--ink); }
-.plan-kpi__v--hist { color: var(--ink-2); font-size: 16px; font-weight: 600; }
-.plan-kpi__tag { font-size: 12px; color: var(--muted); }
-.plan-kpi__note { font-size: 12px; color: var(--muted); }
-.plan-paidline { font-size: 14px; color: var(--ink-2); }
+/* Result card: the answer as one bar (money put in vs growth) and the same median year by year. */
+.plan-result { padding: 18px 18px 14px; display: flex; flex-direction: column; gap: 12px; }
+.plan-result__title { font-weight: 600; margin: 0; }
+.plan-bar { display: flex; height: 18px; border-radius: 9px; overflow: hidden; background: var(--brand); }
+.plan-bar__paid { background: color-mix(in srgb, var(--ink) 22%, var(--card)); }
+.plan-bar__rest { flex: 1; }
+.plan-bar--short { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--error) 30%, var(--card)) 0 6px, var(--card) 6px 10px); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--error) 45%, transparent); }
+.plan-bar__legend { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; font-size: 14px; color: var(--ink-2); margin: -4px 0 0; }
+.plan-bar__key { display: inline-block; width: 10px; height: 10px; border-radius: 3px; vertical-align: -1px; margin-right: 2px; }
+.plan-bar__key--paid { background: color-mix(in srgb, var(--ink) 22%, var(--card)); }
+.plan-bar__key--growth { background: var(--brand); }
+.plan-bar__key--short { background: var(--error); }
+.plan-bar__short { color: var(--error); font-weight: 600; }
+.plan-years-tbl tr.plan-years-tbl__last > th, .plan-years-tbl tr.plan-years-tbl__last > td { font-weight: 700; color: var(--ink); border-top: 2px solid var(--line); }
+.plan-result__note { margin: 0; }
 .plan .tbl tr.plan-tr--mine > th, .plan .tbl tr.plan-tr--mine > td { background: color-mix(in srgb, var(--brand) 7%, var(--card)); }
 .plan-dot { display: inline-block; width: 10px; height: 10px; background: var(--ink); transform: rotate(45deg); margin-right: 2px; }
-.plan-map { padding: 12px 12px 6px; }
-.rmap__axis { font-size: 12px; fill: var(--muted); }
-.rmap__label { font-size: 12px; fill: var(--ink-2); }
-.rmap__label--strong { font-weight: 700; fill: var(--ink); }
-.rmap__pt--max { fill: var(--max); }
-.rmap__pt--min { fill: var(--min); }
-.rmap__mine { fill: color-mix(in srgb, var(--card) 70%, transparent); stroke: var(--ink); stroke-width: 2.5; }
-.rmap__lead { stroke: var(--muted); stroke-width: 1; }
 .plan-assume { border-radius: var(--r-card); border: 1px solid var(--warn-line); background: var(--warn-bg); padding: 18px 22px; }
 .plan-assume__title { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
 .plan-assume__title svg { color: var(--warn); }
 .plan-assume ul { list-style: disc; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--ink-2); line-height: 1.55; }
 /* Previous result: only the results dim; the inputs stay fully legible because they stay editable. */
-.view.is-previous .plan-results, .view.is-previous .plan-map, .view.plan.is-previous .table-card { opacity: 0.62; filter: grayscale(0.85); }
-/* How to read the fan, said before the numbers. */
-.plan-howto { font-size: 13px; color: var(--ink-2); margin: -2px 4px 8px; max-width: 70ch; }
+.view.is-previous .plan-results, .view.plan.is-previous .table-card { opacity: 0.62; filter: grayscale(0.85); }
 /* Folded sections (comparison table): the heading is the toggle. */
 .plan-fold { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .plan-fold__summary { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; min-height: 56px; padding: 10px 2px; cursor: pointer; list-style: none; }
@@ -813,7 +760,6 @@ section > .section-title { margin-bottom: 14px; }
   .tbl--show-max .col-min, .tbl--show-min .col-max, .tbl--cmp .col-delta { display: none; }
   .only-phone { display: block; }
   .only-phone-flex { display: flex; }
-  .plan-kpis { grid-template-columns: minmax(0, 1fr); }
   .col-rv { display: none; } /* return and risk are on the map just below */
   .plan .tbl th, .plan .tbl td { padding: 10px 6px; font-size: 13px; }
   .plan-dca__body { padding-left: 0; }

@@ -1,27 +1,13 @@
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import { useI18n } from "../lib/i18n";
-import { apportion, money, type Ccy } from "../lib/money";
-import { applyPreset, checkAmount, checkPct, moneyFit, niceRange, niceSpan, type FieldCheck } from "../lib/planInputs";
+import { apportion, money } from "../lib/money";
+import { applyPreset, checkAmount, checkPct, moneyFit, type FieldCheck } from "../lib/planInputs";
 import { PLAN_MAX_AMOUNT } from "../lib/planUrl";
-import { project, planStats, type Contributions, type Projection, type Stats } from "../lib/projection";
+import { project, type Contributions, type Projection, type Stats } from "../lib/projection";
 import type { Plan, PortfolioKey, Result } from "../lib/types";
 import { PrevTag } from "./Banners";
 import { IconChevron, IconInfo } from "./Icons";
 import { Tip } from "./Tip";
-
-/** Width of an element in CSS px, so charts are drawn at real size (text stays 12px on phones too). */
-function useWidth<T extends HTMLElement>(fallback = 640) {
-  const ref = useRef<T>(null);
-  const [w, setW] = useState(fallback);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const ro = new ResizeObserver(([e]) => setW(Math.max(280, Math.round(e.contentRect.width))));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-  return [ref, w] as const;
-}
 
 interface Props {
   result: Result;
@@ -37,9 +23,9 @@ interface Props {
 
 export interface PlanHead {
   mid: number;
-  lo: number;
-  hi: number;
   paid: number;
+  /** Share of simulations ending below the money put in (0–1). */
+  loss: number;
   years: number;
 }
 
@@ -197,9 +183,10 @@ export function PlanView({ result, plan, onPlan, capital, colors, previous, onHe
 
   // The band shows this plan's answer while the tab is open (and drops it when the tab closes).
   const head = sims ? end(sims.mine) : null;
-  const headKey = head ? [head.p50, head.p10, head.p90, head.paid, plan.years].join() : "";
+  const loss = sims ? sims.mine.lossChance : 0;
+  const headKey = head ? [head.p50, head.paid, loss, plan.years].join() : "";
   useEffect(() => {
-    onHead(head ? { mid: head.p50, lo: head.p10, hi: head.p90, paid: head.paid, years: plan.years } : null);
+    onHead(head ? { mid: head.p50, paid: head.paid, loss, years: plan.years } : null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [headKey]);
   useEffect(() => () => onHead(null), [onHead]);
@@ -389,37 +376,7 @@ export function PlanView({ result, plan, onPlan, capital, colors, previous, onHe
               </div>
             ) : (
               <>
-                <div className="card plan-chart">
-                  <div className="plan-chart__head">
-                    <p className="plan-chart__title">{t("plan_chart_title", { span: span(plan.years) })}</p>
-                  </div>
-                  {/* What the shown view assumes, and how to read the chart, before the numbers. */}
-                  <p className="plan-howto">
-                    <strong>{t("plan_basis_note")}</strong>{" "}
-                    {t("plan_howto")} <a href="#plan-as-h" className="link-btn">{t("plan_howto_link")}</a>
-                  </p>
-                  <FanChart p={sims.mine} ccy={ccy} />
-                  <p className="hint plan-chart__note">{t("plan_lines_note")}</p>
-                </div>
-
-                {/* One horizon line for all three cards; one figure each, the same simulation as the chart. */}
-                <p className="plan-kpis__head">{t("plan_kpis_head", { span: span(plan.years) })}</p>
-                <div className="plan-kpis">
-                  {[
-                    { k: "plan_kpi_mid", f: (p: Projection) => m(end(p).p50) },
-                    { k: "plan_kpi_bad", f: (p: Projection) => m(end(p).p10) },
-                    { k: "plan_kpi_loss", f: (p: Projection) => `${Math.round(p.lossChance * 100)}%` },
-                  ].map((row) => (
-                    <div key={row.k} className="card plan-kpi">
-                      <span className="plan-kpi__label">{t(row.k)}</span>
-                      <span className="plan-kpi__v num">{row.f(sims.mine)}</span>
-                      {row.k === "plan_kpi_loss" && <span className="plan-kpi__note">{t("plan_loss_note")}</span>}
-                    </div>
-                  ))}
-                </div>
-                <p className="plan-paidline">
-                  {t(contrib.monthly > 0 ? "plan_paid_total_dca" : "plan_paid_total", { span: span(plan.years) })} <strong className="num">{m(end(sims.mine).paid)}</strong>
-                </p>
+                <PlanResult p={sims.mine} years={plan.years} money={m} span={span} />
               </>
             )}
           </div>
@@ -427,7 +384,7 @@ export function PlanView({ result, plan, onPlan, capital, colors, previous, onHe
       </section>
 
       {sims && (
-        // Folded by default: the map below carries the same point; the table is there for those who want the figures.
+        // Folded by default: the answer is above; the table is there for those who want to compare.
         <details className="plan-fold plan-cmp">
           <summary className="plan-fold__summary">
             <h2 id="plan-cmp-h" className="section-title">{t("plan_cmp_title")}</h2>
@@ -449,7 +406,6 @@ export function PlanView({ result, plan, onPlan, capital, colors, previous, onHe
                     </th>
                     <th scope="col" className="col-rv">{t("th_s_vol")}</th>
                     <th scope="col">{t("plan_col_mid")}</th>
-                    <th scope="col">{t("plan_col_bad")}</th>
                     <th scope="col">{t("plan_col_loss")}</th>
                   </tr>
                 </thead>
@@ -470,7 +426,6 @@ export function PlanView({ result, plan, onPlan, capital, colors, previous, onHe
                         <td className="num col-rv">{pct1(p.mu)}</td>
                         <td className="num col-rv">{pct1(p.vol)}</td>
                         <td className="num">{m(end(p).p50)}</td>
-                        <td className="num">{m(end(p).p10)}</td>
                         <td className="num">{Math.round(p.lossChance * 100)}%</td>
                       </tr>
                     );
@@ -483,16 +438,6 @@ export function PlanView({ result, plan, onPlan, capital, colors, previous, onHe
           <Tip text={t("plan_terms_text")} label={t("terms_label")} />
           </div>
         </details>
-      )}
-
-      {sims && (
-        <section aria-labelledby="plan-map-h">
-          <h2 id="plan-map-h" className="section-title">{t("plan_map_title")}</h2>
-          <div className="card plan-map">
-            <RiskMap result={result} stats={stats} weights={weights} colors={colors} />
-          </div>
-          <p className="caption">{t("plan_map_caption")}</p>
-        </section>
       )}
 
       <aside className="plan-assume" aria-labelledby="plan-as-h">
@@ -519,193 +464,62 @@ export function PlanView({ result, plan, onPlan, capital, colors, previous, onHe
 }
 
 /**
- * The plan's range drawn as four lines: good case (p90) and bad case (p10) thin, middle case (p50) thick, money put
- * in dashed. The end of each line carries its own label and figure, so there is no legend to decode.
+ * The answer, said plainly: one bar splitting the money put in from the growth (the simulated median), then the same
+ * median year by year. One figure, no range (owner decision 2026-12-01); the loss chance is in the band above.
  */
-function FanChart({ p, ccy }: { p: Projection; ccy: Ccy }) {
-  const { t, lang } = useI18n();
-  const [box, W] = useWidth<HTMLDivElement>();
-  const H = W < 520 ? 260 : 310;
-  const short = W < 420;
-  const pad = { l: 52, r: W < 520 ? 108 : 136, t: 14, b: 44 };
-  const years = p.bands[p.bands.length - 1].year;
-  // The y-axis fits the shown fan (with the starting money inside it) instead of always starting at 0.
-  const lo = Math.min(...p.bands.map((b) => b.p10), p.bands[0].paid);
-  const hi = Math.max(...p.bands.map((b) => b.p90));
-  const ticks = niceRange(lo * 0.95, hi);
-  const bottom = ticks[0];
-  const top = ticks[ticks.length - 1];
-  const x = (y: number) => pad.l + (y / years) * (W - pad.l - pad.r);
-  const yv = (v: number) => pad.t + (1 - (v - bottom) / (top - bottom)) * (H - pad.t - pad.b);
-  const yearTicks = Array.from({ length: years + 1 }, (_, i) => i);
-  const line = (k: "p10" | "p50" | "p90" | "paid") => `M${p.bands.map((b) => `${x(b.year)},${yv(b[k])}`).join("L")}`;
-  // Two decimals so a 0.25M step never prints two different ticks as the same rounded value (1.25M ≠ "1.3M").
-  const compact = new Intl.NumberFormat(lang === "th" ? "th-TH" : "en-US", { notation: "compact", maximumFractionDigits: 2 });
-  const sym = ccy === "THB" ? "฿" : "$";
-  const last = p.bands[p.bands.length - 1];
-  // Labels and the text alternative read best at 3 significant digits (฿2.07M, ฿857K), not at tick precision.
-  const sig = new Intl.NumberFormat(lang === "th" ? "th-TH" : "en-US", { notation: "compact", maximumSignificantDigits: 3 });
-  const fmt = (v: number) => `${sym}${sig.format(v)}`;
-
-  // End labels: placed at their line's final value, then pushed apart (min 18px: Thai glyphs stand tall) inside the
-  // plot, never dropped.
-  const GAP = 18;
-  const ends = [
-    { k: "good", v: last.p90, text: t(short ? "plan_lbl_good_s" : "plan_lbl_good") },
-    { k: "mid", v: last.p50, text: t(short ? "plan_lbl_mid_s" : "plan_lbl_mid") },
-    { k: "paid", v: last.paid, text: t(short ? "plan_lbl_paid_s" : "plan_lbl_paid") },
-    { k: "bad", v: last.p10, text: t(short ? "plan_lbl_bad_s" : "plan_lbl_bad") },
-  ]
-    .map((e) => ({ ...e, y0: yv(e.v), y: yv(e.v) }))
-    .sort((a, b) => a.y0 - b.y0);
-  for (let i = 1; i < ends.length; i++) ends[i].y = Math.max(ends[i].y, ends[i - 1].y + GAP);
-  const floor = H - pad.b + 4;
-  const over = ends[ends.length - 1].y - floor;
-  if (over > 0) for (const e of ends) e.y -= over;
-  for (let i = ends.length - 2; i >= 0; i--) ends[i].y = Math.min(ends[i].y, ends[i + 1].y - GAP);
-  const xEnd = W - pad.r;
-
-  return (
-    <div ref={box} className="chart-box">
-      <svg
-        className="fan"
-        width={W}
-        height={H}
-        viewBox={`0 0 ${W} ${H}`}
-        role="img"
-        aria-label={t("plan_chart_aria", { n: years, mid: fmt(last.p50), lo: fmt(last.p10), hi: fmt(last.p90), paid: fmt(last.paid) })}
-      >
-        {ticks.map((v) => (
-          <g key={v}>
-            <line x1={pad.l} x2={W - pad.r} y1={yv(v)} y2={yv(v)} className="fan__grid" />
-            <text x={pad.l - 8} y={yv(v) + 4} textAnchor="end" className="fan__tick num">{sym}{compact.format(v)}</text>
-          </g>
-        ))}
-        {yearTicks.map((yr) => (
-          <text key={yr} x={x(yr)} y={H - 24} textAnchor="middle" className="fan__tick num">{yr}</text>
-        ))}
-        <text x={(pad.l + xEnd) / 2} y={H - 6} textAnchor="middle" className="rmap__axis">{t("plan_axis_years")}</text>
-        {/* Lines only (owner decision): good and bad case thin, money put in dashed, middle case thick on top. */}
-        <path d={line("p90")} className="fan__line fan__line--edge fan__good" />
-        <path d={line("p10")} className="fan__line fan__line--edge fan__bad" />
-        <path d={line("paid")} className="fan__line fan__paid" />
-        <path d={line("p50")} className="fan__line fan__mid" />
-        {ends.map((e) => (
-          <g key={e.k} className={`fan__end fan__end--${e.k}`}>
-            <path d={`M${xEnd + 2},${e.y0}L${xEnd + 7},${e.y0}L${xEnd + 11},${e.y}L${xEnd + 14},${e.y}`} className="fan__end-tick" />
-            <text x={xEnd + 17} y={e.y + 4} className="fan__end-text num">
-              <tspan className="fan__end-k">{e.text}</tspan> {fmt(e.v)}
-            </text>
-          </g>
-        ))}
-      </svg>
-    </div>
-  );
-}
-
-/** Return (as history went) against risk: each stock, the two formula portfolios, and the user's plan. */
-function RiskMap({ result, stats, weights, colors }: { result: Result; stats: Stats; weights: number[]; colors: Record<string, string> }) {
+function PlanResult({ p, years, money: m, span }: { p: Projection; years: number; money: (v: number) => string; span: (n: number) => string }) {
   const { t } = useI18n();
-  const [box, W] = useWidth<HTMLDivElement>();
-  const H = W < 520 ? 280 : 340;
-  const pad = { l: 46, r: 14, t: 28, b: 40 };
-  const mine = planStats(weights, stats, "hist");
-  const pts = [
-    ...result.assets.map((a) => ({ kind: "asset" as const, label: a.ticker, vol: a.vol, ret: a.ret })),
-    { kind: "max" as const, label: t("pf_max_short"), vol: result.perf.max.vol, ret: result.perf.max.ret },
-    { kind: "min" as const, label: t("pf_min_short"), vol: result.perf.min.vol, ret: result.perf.min.ret },
-    { kind: "mine" as const, label: t("plan_mine"), vol: mine.vol, ret: mine.mu },
-  ];
-  // Round ticks (same 1/2/2.5/5 steps as the fan), and the axes zoomed to the data so close points spread out.
-  const vols = pts.map((p) => p.vol);
-  const rets = pts.map((p) => p.ret);
-  const xt = niceSpan(Math.max(0, Math.min(...vols) * 0.85), Math.max(...vols) * 1.04);
-  const yt = niceSpan(Math.min(...rets) - 0.01, Math.max(...rets) + 0.015);
-  const minV = xt[0];
-  const maxV = xt[xt.length - 1];
-  const minR = yt[0];
-  const maxR = yt[yt.length - 1];
-  const x = (v: number) => pad.l + ((v - minV) / (maxV - minV)) * (W - pad.l - pad.r);
-  const y = (r: number) => pad.t + (1 - (r - minR) / (maxR - minR)) * (H - pad.t - pad.b);
-
-  // Labels never overlap: place the important ones first (my plan, then the two portfolios, then stocks); each tries
-  // right of its point, then left, then below/above, stepping outward. A stock label with no free spot is dropped
-  // (its dot keeps a tooltip); a label pushed away from its point gets a thin leader line.
-  const rank = ["mine", "max", "min", "asset"];
-  const order = [...pts].sort((a, b) => rank.indexOf(a.kind) - rank.indexOf(b.kind));
-  const boxes: { x1: number; x2: number; y1: number; y2: number }[] = pts.map((p) => {
-    const r = p.kind === "asset" ? 5 : 9;
-    return { x1: x(p.vol) - r, x2: x(p.vol) + r, y1: y(p.ret) - r, y2: y(p.ret) + r };
-  });
-  const hit = (b: { x1: number; x2: number; y1: number; y2: number }) => boxes.some((o) => b.x1 < o.x2 && b.x2 > o.x1 && b.y1 < o.y2 && b.y2 > o.y1);
-  type Spot = { tx: number; ty: number; anchor: "start" | "end" | "middle"; lead?: { x1: number; y1: number; x2: number; y2: number } };
-  const placed = new Map<string, Spot | null>();
-  for (const p of order) {
-    const px = x(p.vol);
-    const py = y(p.ret);
-    const w = p.label.length * (p.kind === "asset" ? 7.5 : 9) + 6;
-    const gap = p.kind === "asset" ? 9 : 13;
-    const reach = p.kind === "asset" ? [0, 14, 26] : [0, 14, 26, 40, 56, 72];
-    const cands: Spot[] = [];
-    for (const d of reach) {
-      for (const dy of d ? [-d, d] : [0]) {
-        cands.push({ tx: px + gap, ty: py + dy + 4, anchor: "start" }, { tx: px - gap, ty: py + dy + 4, anchor: "end" });
-      }
-      cands.push({ tx: px, ty: py + gap + 16 + d, anchor: "middle" }, { tx: px, ty: py - gap - 4 - d, anchor: "middle" });
-    }
-    let chosen: Spot | null = null;
-    for (const c of cands) {
-      const x1 = c.anchor === "start" ? c.tx : c.anchor === "end" ? c.tx - w : c.tx - w / 2;
-      const b = { x1, x2: x1 + w, y1: c.ty - 13, y2: c.ty + 1 };
-      if (b.x2 > W - 2 || b.x1 < pad.l + 2 || b.y1 < pad.t - 6 || b.y2 > H - pad.b || hit(b)) continue;
-      const cx = (b.x1 + b.x2) / 2;
-      const cy = (b.y1 + b.y2) / 2;
-      const far = Math.abs(cy - py) > 22 && Math.abs(cx - px) < w;
-      // Stock labels stay next to their dot (no leader lines crossing other marks); the dot keeps its tooltip.
-      if (far && p.kind === "asset") continue;
-      const ey = cy > py ? b.y1 - 2 : b.y2 + 2;
-      chosen = far ? { ...c, lead: { x1: px, y1: py, x2: Math.min(Math.max(px, b.x1), b.x2), y2: ey } } : c;
-      boxes.push(b);
-      break;
-    }
-    placed.set(p.kind + p.label, chosen ?? (p.kind === "asset" ? null : { tx: px + gap, ty: py + 4, anchor: "start" }));
-  }
-  const lbl = (p: (typeof pts)[number]) => placed.get(p.kind + p.label) ?? null;
+  const last = p.bands[p.bands.length - 1];
+  const mid = last.p50;
+  const paid = last.paid;
+  const up = mid >= paid;
+  // Bar shares: growth case splits the median; shortfall case shows the median against the money put in.
+  const paidShare = up ? (mid > 0 ? paid / mid : 1) : paid > 0 ? mid / paid : 0;
+  const near = (a: number, b: number) => Math.abs(a - b) < 1e-9;
+  // Whole years; a 1-year horizon (monthly bands) is shown every 3 months instead.
+  const rows = p.bands.filter((b) =>
+    years === 1 ? [0.25, 0.5, 0.75, 1].some((q) => near(b.year, q)) : b.year > 0 && near(b.year, Math.round(b.year)),
+  );
+  const label = (y: number) => (y < 1 ? t("plan_months_n", { n: Math.round(y * 12) }) : span(Math.round(y)));
 
   return (
-    <div ref={box} className="chart-box">
-      <svg className="rmap" width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={pts.map((p) => `${p.label}: ${(p.ret * 100).toFixed(1)}% / ${(p.vol * 100).toFixed(1)}%`).join(", ")}>
-        {yt.map((r) => (
-          <g key={r}>
-            <line x1={pad.l} x2={W - pad.r} y1={y(r)} y2={y(r)} className="fan__grid" />
-            <text x={pad.l - 8} y={y(r) + 4} textAnchor="end" className="fan__tick num">{+(r * 100).toFixed(1)}%</text>
-          </g>
-        ))}
-        {xt.map((v) => (
-          <text key={v} x={x(v)} y={H - 20} textAnchor="middle" className="fan__tick num">{+(v * 100).toFixed(1)}%</text>
-        ))}
-        <text x={(W + pad.l) / 2} y={H - 4} textAnchor="middle" className="rmap__axis">{t("plan_map_x")}</text>
-        <text x={pad.l + 4} y={14} className="rmap__axis">{t("plan_map_y")}</text>
-        {/* Stocks first (underneath), then the portfolios, then my plan on top as a hollow diamond (never hides a dot). */}
-        {[...order].reverse().map((p) => {
-          const l = lbl(p);
-          return p.kind === "mine" ? (
-            <g key="mine">
-              {l?.lead && <line {...l.lead} className="rmap__lead" />}
-              <rect x={x(p.vol) - 7} y={y(p.ret) - 7} width={14} height={14} transform={`rotate(45 ${x(p.vol)} ${y(p.ret)})`} className="rmap__mine" />
-              {l && <text x={l.tx} y={l.ty} textAnchor={l.anchor} className="rmap__label rmap__label--strong">{p.label}</text>}
-            </g>
-          ) : (
-            <g key={p.kind + p.label}>
-              {l?.lead && <line {...l.lead} className="rmap__lead" />}
-              <circle cx={x(p.vol)} cy={y(p.ret)} r={p.kind === "asset" ? 5 : 8} className={`rmap__pt rmap__pt--${p.kind}`} style={p.kind === "asset" ? { fill: colors[p.label] } : undefined}>
-                <title>{p.label}</title>
-              </circle>
-              {l && <text x={l.tx} y={l.ty} textAnchor={l.anchor} className={`rmap__label${p.kind === "asset" ? "" : " rmap__label--strong"}`}>{p.label}</text>}
-            </g>
-          );
-        })}
-      </svg>
+    <div className="card plan-result">
+      <p className="plan-result__title">{t("plan_result_title")}</p>
+      <div className={`plan-bar${up ? "" : " plan-bar--short"}`} aria-hidden>
+        <span className="plan-bar__paid" style={{ width: `${paidShare * 100}%` }} />
+        <span className="plan-bar__rest" />
+      </div>
+      <p className="plan-bar__legend">
+        <span><span className="plan-bar__key plan-bar__key--paid" aria-hidden /> {t("plan_bar_paid", { v: m(paid) })}</span>
+        {up ? (
+          <span><span className="plan-bar__key plan-bar__key--growth" aria-hidden /> {t("plan_bar_growth", { v: m(mid - paid) })}</span>
+        ) : (
+          <span className="plan-bar__short"><span className="plan-bar__key plan-bar__key--short" aria-hidden /> {t("plan_bar_short", { v: m(paid - mid) })}</span>
+        )}
+      </p>
+      <div className="table-scroll">
+        <table className="tbl plan-years-tbl">
+          <thead>
+            <tr>
+              <th scope="col" className="tbl__first">{t("plan_yr_col_t")}</th>
+              <th scope="col">{t("plan_yr_col_paid")}</th>
+              <th scope="col">{t("plan_yr_col_mid")}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((b, i) => (
+              <tr key={b.year} className={i === rows.length - 1 ? "plan-years-tbl__last" : ""}>
+                <th scope="row" className="tbl__first">{label(b.year)}</th>
+                <td className="num">{m(b.paid)}</td>
+                <td className="num">{m(b.p50)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="hint plan-result__note">
+        {t("plan_yr_note")} <a href="#plan-as-h" className="link-btn">{t("plan_howto_link")}</a>
+      </p>
     </div>
   );
 }

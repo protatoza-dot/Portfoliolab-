@@ -776,8 +776,8 @@
     "แผนของฉัน: ลองจัดพอร์ตเอง"
   ],
   "plan_sub": [
-    "Type how much you'd put into each stock. You'll see where such a mix could go, as a range, not a promise.",
-    "พิมพ์ว่าจะใส่เงินในหุ้นแต่ละตัวเท่าไร แล้วดูว่าพอร์ตแบบนี้อาจไปทางไหน แสดงเป็นช่วง ไม่ใช่คำสัญญา"
+    "Type how much you'd put into each stock. You'll see roughly how much it could grow to: an estimate, not a promise.",
+    "พิมพ์ว่าจะใส่เงินในหุ้นแต่ละตัวเท่าไร แล้วดูว่าเงินอาจโตเป็นประมาณเท่าไร เป็นค่าประมาณ ไม่ใช่คำสัญญา"
   ],
   "plan_start_from": [
     "Or fill in for me:",
@@ -932,8 +932,8 @@
     "สมมติว่าหุ้นแต่ละตัวได้ผลตอบแทนเฉลี่ยเท่าอดีต การแกว่งของราคาและการขึ้นลงพร้อมกันของหุ้นใช้ตามอดีต"
   ],
   "plan_as_3": [
-    "The app simulates thousands of possible futures month by month; the good, middle and bad case lines show where most of them end. Real markets have sharper crashes than this model shows.",
-    "แอปจำลองอนาคตที่เป็นไปได้หลายพันแบบทีละเดือน เส้นกรณีดี กลาง และแย่ แสดงว่าส่วนใหญ่จบที่ไหน ตลาดจริงตกแรงกว่าที่แบบจำลองนี้แสดงได้"
+    "The app simulates thousands of possible futures month by month; the \"likely value\" is the middle of them. Real markets have sharper crashes than this model shows.",
+    "แอปจำลองอนาคตที่เป็นไปได้หลายพันแบบทีละเดือน ตัวเลข \"น่าจะมี\" คือค่ากลางของการจำลองเหล่านั้น ตลาดจริงตกแรงกว่าที่แบบจำลองนี้แสดงได้"
   ],
   "plan_as_4": [
     "Fees, taxes, inflation and exchange-rate changes are not included, and it assumes you keep moving money between stocks to get back to your original proportions.",
@@ -980,8 +980,8 @@
     "เอาออกจากแผน"
   ],
   "plan_live": [
-    "Middle case after {span}",
-    "กรณีกลางเมื่อครบ {span}"
+    "Likely value after {span}",
+    "น่าจะมีเมื่อครบ {span}"
   ],
   "plan_empty_title": [
     "Start by typing an amount",
@@ -996,8 +996,8 @@
     "ปี"
   ],
   "plan_col_mid": [
-    "Middle case",
-    "กรณีกลาง"
+    "Likely value",
+    "น่าจะมี"
   ],
   "plan_col_bad": [
     "Bad case (1 in 10)",
@@ -1056,16 +1056,16 @@
     "หุ้นสหรัฐที่ถือเป็นเงินบาทยังขึ้นลงตามค่าเงินได้อีก ช่วงในหน้านี้ไม่ได้รวมส่วนนั้น"
   ],
   "plan_band_label": [
-    "Middle case after {span}: half of the simulations end higher",
-    "กรณีกลางเมื่อครบ {span}: ครึ่งหนึ่งของการจำลองจบสูงกว่านี้"
+    "In {span}, your money would likely be about",
+    "ในอีก {span} เงินของคุณน่าจะมีประมาณ"
   ],
   "plan_band_label_empty": [
     "My plan",
     "แผนของฉัน"
   ],
   "plan_band_sub": [
-    "8 in 10 simulations: {lo} – {hi} · you put in {paid}",
-    "8 ใน 10 ของการจำลอง: {lo} – {hi} · เงินที่ใส่ {paid}"
+    "You put in {paid} · {loss}% chance of ending below that (before inflation)",
+    "ใส่ไปรวม {paid} · โอกาสจบต่ำกว่าเงินที่ใส่ {loss}% (ยังไม่หักเงินเฟ้อ)"
   ],
   "plan_band_sub_empty": [
     "Type amounts below and the middle case shows here.",
@@ -1224,7 +1224,43 @@
     "ยังไม่หักเงินเฟ้อ"
   ],
   "plan_terms_text": [
-    "Expected return / yr: the average yearly return used in the simulation · Volatility / yr: how much the price swings in a year · Middle case / bad case: half / 1 in 10 of the simulations end below this · Chance of ending below money put in: the share of simulations that end below the total you put in",
-    "ผลตอบแทนคาดหวัง/ปี: ผลตอบแทนเฉลี่ยต่อปีที่ใช้จำลอง · ความผันผวน/ปี: ราคาแกว่งมากแค่ไหนในหนึ่งปี · กรณีกลาง / กรณีแย่: ครึ่งหนึ่ง / 1 ใน 10 ของการจำลองจบต่ำกว่านี้ · โอกาสจบต่ำกว่าเงินที่ใส่: สัดส่วนของการจำลองที่จบต่ำกว่าเงินที่ใส่รวม"
+    "Expected return / yr: the average yearly return used in the simulation · Volatility / yr: how much the price swings in a year · Likely value: the middle of the simulations, half end higher · Chance of ending below money put in: the share of simulations that end below the total you put in",
+    "ผลตอบแทนคาดหวัง/ปี: ผลตอบแทนเฉลี่ยต่อปีที่ใช้จำลอง · ความผันผวน/ปี: ราคาแกว่งมากแค่ไหนในหนึ่งปี · น่าจะมี: ค่ากลางของการจำลอง ครึ่งหนึ่งจบสูงกว่านี้ · โอกาสจบต่ำกว่าเงินที่ใส่: สัดส่วนของการจำลองที่จบต่ำกว่าเงินที่ใส่รวม"
+  ],
+  "plan_result_title": [
+    "How your money grows",
+    "เงินของคุณโตอย่างไร"
+  ],
+  "plan_bar_paid": [
+    "Money put in {v}",
+    "เงินที่ใส่ {v}"
+  ],
+  "plan_bar_growth": [
+    "Growth {v}",
+    "งอกเงย {v}"
+  ],
+  "plan_bar_short": [
+    "Below money put in by {v}",
+    "ต่ำกว่าเงินที่ใส่ {v}"
+  ],
+  "plan_yr_col_t": [
+    "After",
+    "เมื่อครบ"
+  ],
+  "plan_yr_col_paid": [
+    "Put in so far",
+    "เงินที่ใส่สะสม"
+  ],
+  "plan_yr_col_mid": [
+    "Likely value",
+    "น่าจะมี"
+  ],
+  "plan_yr_note": [
+    "\"Likely value\" is the middle of thousands of simulations: half end higher, half end lower. Not a promise.",
+    "\"น่าจะมี\" คือค่ากลางจากการจำลองหลายพันแบบ ครึ่งหนึ่งจบสูงกว่านี้ อีกครึ่งจบต่ำกว่า ไม่ใช่คำสัญญา"
+  ],
+  "plan_months_n": [
+    "{n} months",
+    "{n} เดือน"
   ]
 }

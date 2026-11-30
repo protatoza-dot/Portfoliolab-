@@ -313,7 +313,7 @@ export default function App() {
         format: planMoney,
         sub:
           (planHead
-            ? t("plan_band_sub", { lo: planMoney(planHead.lo), hi: planMoney(planHead.hi), paid: planMoney(planHead.paid) })
+            ? t("plan_band_sub", { paid: planMoney(planHead.paid), loss: Math.round(planHead.loss * 100) })
             : t("plan_band_sub_empty")) + (resultState !== "fresh" ? ` · ${t("band_previous")}` : ""),
         empty: t("plan_band_empty"),
         editTitle: t("plan_band_edit"),
