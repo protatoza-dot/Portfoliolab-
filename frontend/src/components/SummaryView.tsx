@@ -1,6 +1,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { useI18n } from "../lib/i18n";
 import type { PortfolioKey, Result } from "../lib/types";
+import { money, type Ccy } from "../lib/money";
 import { AnimatedNumber } from "./AnimatedNumber";
 import { IconCheck, IconChevron } from "./Icons";
 import { PrevTag } from "./Banners";
@@ -11,6 +12,9 @@ interface Props {
   revealId: number;
   /** The figures are from an earlier calculation (settings changed, run failed or in flight). */
   previous: boolean;
+  /** Capital in both currencies and the display currency, to say the expected return in money. */
+  capital: { thb: number; usd: number };
+  ccy: Ccy;
 }
 
 const pctFmt = (v: number) => `${(v * 100).toFixed(2)}%`; // exact table
@@ -22,7 +26,7 @@ const KEYS: PortfolioKey[] = ["max", "min"];
  * Head to head: one card per metric, both portfolios stacked inside it in their identity colours, so the comparison
  * is the first thing read. The exact table stays underneath.
  */
-export function SummaryView({ result, revealId, previous }: Props) {
+export function SummaryView({ result, revealId, previous, capital, ccy }: Props) {
   const { t } = useI18n();
   const reduce = useReducedMotion();
   const rf = `${(result.rf * 100).toFixed(2)}%`;
@@ -33,12 +37,17 @@ export function SummaryView({ result, revealId, previous }: Props) {
   ];
   const a = result.perf.max;
   const b = result.perf.min;
+  const cap = ccy === "THB" ? capital.thb : capital.usd;
+  // Display only: the expected return said as money on the user's own capital (return × capital).
+  const retMoney = t("kpi_ret_baht", {
+    a: short.max, va: money(a.ret * cap, ccy, 0), b: short.min, vb: money(b.ret * cap, ccy, 0), cap: money(cap, ccy, 0),
+  });
   const sign = (v: number, digits: number) => `${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(digits)}`;
 
   const metrics = [
     { id: "ret", label: t("kpi_ret"), sub: t("kpi_ret_sub"), tip: t("kpi_ret_tip"), higher: true, f: pct1, v: (k: PortfolioKey) => result.perf[k].ret },
     { id: "vol", label: t("kpi_vol"), sub: t("kpi_vol_sub"), tip: t("kpi_vol_tip"), higher: false, f: pct1, v: (k: PortfolioKey) => result.perf[k].vol },
-    { id: "sharpe", label: t("kpi_sharpe"), sub: t("kpi_sharpe_sub"), tip: t("kpi_sharpe_tip", { rf }), higher: true, f: sharpeFmt, v: (k: PortfolioKey) => result.perf[k].sharpe ?? 0 },
+    { id: "sharpe", label: t("kpi_sharpe"), sub: t("kpi_sharpe_sub", { rf }), tip: t("kpi_sharpe_tip", { rf }), higher: true, f: sharpeFmt, v: (k: PortfolioKey) => result.perf[k].sharpe ?? 0 },
   ];
 
   return (
@@ -105,6 +114,7 @@ export function SummaryView({ result, revealId, previous }: Props) {
                   })}
                 </ul>
                 <p className="h2h__sub">{m.sub}</p>
+                {m.id === "ret" && cap > 0 && <p className="h2h__money">{retMoney}</p>}
                 <Tip text={m.tip} />
               </motion.article>
             );

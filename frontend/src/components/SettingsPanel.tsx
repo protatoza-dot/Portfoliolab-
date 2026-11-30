@@ -243,6 +243,7 @@ export function SettingsPanel({ meta, settings: s, onChange, onRun, running, dem
                 <input type="date" className="field" value={s.end} min={s.start} max={meta.defaults.end} onChange={(e) => e.target.value && onChange({ end: e.target.value })} />
               </label>
             </div>
+            <Tip text={t("period_help")} label={t("tip_period")} />
           </section>
           <section className="settings__group" aria-labelledby="g-risk">
             <h3 id="g-risk" className="sr-only">{t("sec_risk")}</h3>

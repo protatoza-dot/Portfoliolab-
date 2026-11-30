@@ -7,7 +7,7 @@ import { AssetLogo } from "./AssetLogo";
 import type { PortfolioKey, Result } from "../lib/types";
 import { AnimatedNumber } from "./AnimatedNumber";
 import { Donut, DonutRing } from "./Donut";
-import { IconDownload, IconInfo } from "./Icons";
+import { IconDownload } from "./Icons";
 import { PrevTag } from "./Banners";
 
 interface Props {
@@ -15,6 +15,8 @@ interface Props {
   /** null until the user picks one: both portfolios are then offered side by side, neither pre-selected. */
   portfolio: PortfolioKey | null;
   onPortfolio: (p: PortfolioKey) => void;
+  /** Whole-portfolio metrics (return, risk, Sharpe) live on Summary; the choice cards point there. */
+  onSummary: () => void;
   capital: { thb: number; usd: number };
   ccy: Ccy;
   colors: Record<string, string>;
@@ -34,7 +36,7 @@ function figures(weights: number[], capital: { thb: number; usd: number }) {
   };
 }
 
-export function AllocationView({ result, portfolio, onPortfolio, capital, ccy, colors, revealId, previous }: Props) {
+export function AllocationView({ result, portfolio, onPortfolio, onSummary, capital, ccy, colors, revealId, previous }: Props) {
   const { t } = useI18n();
   const reduce = useReducedMotion();
   const other: Ccy = ccy === "THB" ? "USD" : "THB";
@@ -48,7 +50,6 @@ export function AllocationView({ result, portfolio, onPortfolio, capital, ccy, c
   const funded = order.filter((o) => f.pct[o.i] >= 0.005);
   const zero = order.filter((o) => f.pct[o.i] < 0.005).map((o) => o.tk);
   const name = (k: PortfolioKey) => (k === "max" ? t("pf_max_short") : t("pf_min_short"));
-  const pct1 = (v: number) => `${(v * 100).toFixed(1)}%`;
   const fmtMain = useCallback((v: number) => money(v, ccy), [ccy]);
   const sum = (arr: number[]) => arr.reduce((a, b) => a + b, 0);
 
@@ -94,35 +95,24 @@ export function AllocationView({ result, portfolio, onPortfolio, capital, ccy, c
                       <span className={`dot dot--${k}`} aria-hidden /> {k === "max" ? t("pf_max_main") : t("pf_min_main")}
                     </span>
                     <span className="choose__desc">{k === "max" ? t("pf_max_desc") : t("pf_min_desc")}</span>
-                    {/* The ring is this portfolio's split (expected return in its centre), so the choice is made on what
-                        you would actually get, and the donuts are not repeated below until a pick. */}
+                    {/* The ring is this portfolio's split, so the choice is made on where the money would go; return and
+                        risk are compared on Summary. The donuts are not repeated below until a pick. */}
                     <DonutRing
                       portfolio={k}
                       label={k === "max" ? t("pf_max_main") : t("pf_min_main")}
                       tickers={result.tickers}
                       weights={result.weights[k]}
-                      expected={result.perf[k].ret}
                       colors={colors}
                       revealId={revealId}
                       maxLegend={4}
                     />
-                    <span className="choose__stats">
-                      <span>
-                        <span className="choose__k">{t("kpi_vol")}</span>
-                        <span className="choose__v num">{pct1(result.perf[k].vol)}</span>
-                      </span>
-                      <span>
-                        <span className="choose__k">{t("kpi_sharpe")}</span>
-                        <span className="choose__v num">{(result.perf[k].sharpe ?? 0).toFixed(2)}</span>
-                      </span>
-                    </span>
                     <span className="choose__cta">{t("choose_cta")} →</span>
                   </motion.button>
                 );
               })}
             </div>
-            <p className="donut__caveat">
-              <IconInfo size={15} /> {t("donut_caveat")}
+            <p className="choose__to-summary">
+              <button type="button" className="link-btn" onClick={onSummary}>{t("alloc_to_summary")} →</button>
             </p>
             <p className="caption">{t("choose_note")}</p>
           </div>
@@ -198,16 +188,11 @@ export function AllocationView({ result, portfolio, onPortfolio, capital, ccy, c
               subtitle={k === "max" ? t("pf_max_sub") : t("pf_min_sub")}
               tickers={result.tickers}
               weights={result.weights[k]}
-              expected={result.perf[k].ret}
               colors={colors}
               revealId={revealId}
             />
           ))}
         </div>
-        {/* One caveat for both rings, right under them, at reading size. */}
-        <p className="donut__caveat">
-          <IconInfo size={15} /> {t("donut_caveat")}
-        </p>
       </section>
       )}
 

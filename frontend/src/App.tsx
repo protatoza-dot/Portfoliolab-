@@ -346,10 +346,11 @@ export default function App() {
         revealId={revealId}
         previous={resultState !== "fresh"}
         onPortfolio={setPortfolio}
+        onSummary={() => setView("summary")}
       />
     );
   else if (view === "summary")
-    content = <SummaryView key="summary" result={result} revealId={revealId} previous={resultState !== "fresh"} />;
+    content = <SummaryView key="summary" result={result} revealId={revealId} previous={resultState !== "fresh"} capital={capital} ccy={ccy} />;
   else if (view === "plan" && plan)
     content = (
       <PlanView

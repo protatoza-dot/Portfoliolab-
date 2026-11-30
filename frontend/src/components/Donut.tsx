@@ -9,7 +9,8 @@ interface RingProps {
   label: string;
   tickers: string[];
   weights: number[];
-  expected: number;
+  /** Centre figure; omitted on the Allocation tab, where whole-portfolio metrics live on Summary instead. */
+  expected?: number;
   colors: Record<string, string>;
   revealId: number;
   /** Legend rows to show before folding the rest into "+N" (the choice cards keep it short). */
@@ -68,10 +69,12 @@ export function DonutRing({ portfolio, label, tickers, weights, expected, colors
             />
           );
         })}
+        {expected !== undefined && (
         <text x="90" y="86" textAnchor="middle" className="donut__center num">
           {signedPct(expected)}
         </text>
-        {maxLegend ? (
+        )}
+        {expected === undefined ? null : maxLegend ? (
           // Small ring (choice card): one short line, drawn larger so it still reads at ~110–136px.
           <text x="90" y="112" textAnchor="middle" className="donut__center-sub donut__center-sub--lg">
             {t("donut_center_short")}

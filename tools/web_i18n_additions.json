@@ -80,8 +80,8 @@
     "หาสองพอร์ตที่เหมาะสม"
   ],
   "compare_title": [
-    "Compare both portfolios",
-    "เทียบสองพอร์ต"
+    "Money per stock, both portfolios",
+    "เงินลงรายหุ้น เทียบสองพอร์ต"
   ],
   "donuts_title": [
     "Shares at a glance",
@@ -160,8 +160,8 @@
     "ตัวเลขสำคัญ"
   ],
   "stats_rf_note": [
-    "Sharpe uses a risk-free rate of {rf}.",
-    "อัตราส่วนชาร์ปใช้อัตราผลตอบแทนที่ปราศจากความเสี่ยง {rf}"
+    "Sharpe uses a risk-free rate of {rf}. Use it to compare stocks: higher means more return for the swings. Below zero means it earned less in the past than the near-riskless rate.",
+    "อัตราส่วนชาร์ปใช้อัตราผลตอบแทนปลอดความเสี่ยง {rf} ใช้เทียบระหว่างหุ้น ยิ่งสูงยิ่งได้ผลตอบแทนคุ้มกับการแกว่ง ถ้าติดลบ แปลว่าในอดีตได้น้อยกว่าผลตอบแทนแบบแทบไม่มีความเสี่ยง"
   ],
   "generic_detail": [
     "Technical details",
@@ -188,8 +188,8 @@
     "เทียบกันตัวต่อตัว"
   ],
   "h2h_sub": [
-    "The same three numbers for both portfolios, side by side.",
-    "ตัวเลขสามตัวเดียวกันของทั้งสองพอร์ต วางเทียบกัน"
+    "The whole portfolio, not single stocks: the same three numbers for both, side by side.",
+    "ดูทั้งพอร์ต ไม่ใช่รายหุ้น: ตัวเลขสามตัวเดียวกันของทั้งสองพอร์ต วางเทียบกัน"
   ],
   "h2h_better": [
     "better",
@@ -412,8 +412,8 @@
     "ผลตอบแทนคาดหวัง/ปี: ผลตอบแทนเฉลี่ยต่อปีจากราคาในอดีต (เป็นศัพท์ของ Markowitz ไม่ใช่การคาดการณ์) · ความผันผวน/ปี: ราคาแกว่งขึ้นลงมากแค่ไหนในหนึ่งปี ยิ่งสูงยิ่งผันผวน · อัตราส่วนชาร์ป: ผลตอบแทนส่วนที่เกินอัตราปลอดความเสี่ยงต่อความผันผวน 1 หน่วย ยิ่งสูงยิ่งได้ผลตอบแทนคุ้มความเสี่ยง"
   ],
   "cmp_delta_note": [
-    "Δ = {a} − {b}, in percentage points.",
-    "ส่วนต่าง = {a} − {b} หน่วยเป็นจุดเปอร์เซ็นต์"
+    "Difference = {a} % minus {b} %, e.g. 25% and 21% differ by 4.",
+    "ต่างกัน = % ของ{a} ลบ % ของ{b} เช่น 25% กับ 21% ต่างกัน 4"
   ],
   "legend_more": [
     "+{n} more",
@@ -668,8 +668,8 @@
     "ราคาจริง"
   ],
   "intro_trust_1_v": [
-    "Daily adjusted closing prices from Yahoo Finance.",
-    "ราคาปิดรายวันแบบปรับแล้ว จาก Yahoo Finance"
+    "Daily closing prices from Yahoo Finance, adjusted for dividends and stock splits.",
+    "ราคาปิดแต่ละวันจาก Yahoo Finance ปรับรวมเงินปันผลและการแตกหุ้นแล้ว"
   ],
   "intro_trust_2_k": [
     "Past, not future",
@@ -692,8 +692,8 @@
     "วิธีคำนวณเปิดเผย"
   ],
   "intro_trust_4_v": [
-    "Mean-variance optimisation, the textbook approach.",
-    "ใช้การหาค่าเหมาะสมแบบ Mean-Variance ตามตำรา"
+    "A standard textbook finance formula (mean-variance).",
+    "ใช้สูตรมาตรฐานจากตำราการเงิน (Mean-Variance)"
   ],
   "intro_faq_title": [
     "Questions people ask",
@@ -876,8 +876,8 @@
     "กรณีแย่ (1 ใน 10)"
   ],
   "plan_kpi_loss": [
-    "Ends below money put in*",
-    "จบต่ำกว่าเงินที่ใส่*"
+    "Chance of ending below money put in*",
+    "โอกาสจบต่ำกว่าเงินที่ใส่*"
   ],
   "plan_paid_total": [
     "Total you would put in over {span}:",
@@ -936,8 +936,8 @@
     "จำลองเส้นทางที่เป็นไปได้หลายพันเส้นทีละเดือน แถบแสดงว่าส่วนใหญ่จบที่ไหน ตลาดจริงตกแรงกว่าที่แบบจำลองนี้แสดงได้"
   ],
   "plan_as_4": [
-    "Fees, taxes, inflation and exchange-rate changes are not included. The mix is assumed to be rebalanced back to your amounts' proportions.",
-    "ไม่รวมค่าธรรมเนียม ภาษี เงินเฟ้อ และการเปลี่ยนแปลงของอัตราแลกเปลี่ยน และสมมติว่าปรับสัดส่วนกลับให้เท่าเดิมเสมอ"
+    "Fees, taxes, inflation and exchange-rate changes are not included, and it assumes you keep moving money between stocks to get back to your original proportions.",
+    "ไม่รวมค่าธรรมเนียม ภาษี เงินเฟ้อ และการเปลี่ยนแปลงของอัตราแลกเปลี่ยน และสมมติว่าคุณปรับเงินในแต่ละหุ้นกลับให้ได้สัดส่วนเดิมอยู่เสมอ"
   ],
   "plan_as_5": [
     "The two formula portfolios are not recalculated here; this tab only shows where a chosen mix could go.",
@@ -1004,8 +1004,8 @@
     "กรณีแย่ (1 ใน 10)"
   ],
   "plan_col_loss": [
-    "Ends below what you put in",
-    "จบต่ำกว่าเงินที่ใส่"
+    "Chance of ending below what you put in",
+    "โอกาสจบต่ำกว่าเงินที่ใส่"
   ],
   "plan_fitted": [
     "The two formula portfolios were chosen using this same past data, so they look better here, especially \"as history went\", than they would going forward.",
@@ -1064,8 +1064,8 @@
     "แผนของฉัน"
   ],
   "plan_band_sub": [
-    "8 in 10 cases: {lo} – {hi} · you put in {paid}",
-    "8 ใน 10 กรณี: {lo} – {hi} · เงินที่ใส่ {paid}"
+    "8 in 10 simulations: {lo} – {hi} · you put in {paid}",
+    "8 ใน 10 ของการจำลอง: {lo} – {hi} · เงินที่ใส่ {paid}"
   ],
   "plan_band_sub_empty": [
     "Type amounts below and the middle case shows here.",
@@ -1136,8 +1136,8 @@
     "ใส่"
   ],
   "plan_cautious_note": [
-    "Cautious: each stock's past return pulled halfway to 7%/yr.",
-    "ระวังไว้ก่อน: ดึงผลตอบแทนในอดีตของแต่ละตัวครึ่งทางเข้าหา 7%/ปี"
+    "Cautious: assumes stocks won't fully repeat the past, moving each stock's return halfway toward 7%/yr: high ones come down, ones below 7% go up.",
+    "ระวังไว้ก่อน: สมมติว่าหุ้นจะไม่ได้เหมือนอดีตทั้งหมด โดยขยับผลตอบแทนของแต่ละตัวครึ่งทางเข้าหา 7%/ปี ตัวที่สูงจะถูกลดลง ตัวที่ต่ำกว่า 7% จะถูกปรับขึ้น"
   ],
   "plan_hist_note": [
     "As history went: each stock keeps its past average return.",
@@ -1152,7 +1152,59 @@
     "แสดงแบบ{v} (สลับได้ที่กราฟด้านบน)"
   ],
   "plan_lines_note": [
-    "8 in 10 outcomes end between the good and bad case lines.",
-    "8 ใน 10 กรณีจบระหว่างเส้นกรณีดีกับกรณีแย่"
+    "The app simulates thousands of possible futures; 8 in 10 end between the good and bad case lines.",
+    "แอปจำลองอนาคตที่เป็นไปได้หลายพันแบบ 8 ใน 10 แบบจบระหว่างเส้นกรณีดีกับกรณีแย่"
+  ],
+  "alloc_to_summary": [
+    "Want to compare return and risk? See Summary",
+    "อยากเทียบผลตอบแทนและความเสี่ยง? ดูที่หน้าสรุป"
+  ],
+  "pf_max_desc": [
+    "Sharpe = return compared with how much the price swings. This mix got the most return for its swings in the past.",
+    "ชาร์ป = ผลตอบแทนเทียบกับการแกว่งของราคา แบบนี้หาสัดส่วนที่ได้ผลตอบแทนคุ้มกับการแกว่งที่สุดในอดีต"
+  ],
+  "pf_min_desc": [
+    "Finds the mix whose total value swung up and down the least in the past.",
+    "หาสัดส่วนที่ทำให้ราคารวมทั้งพอร์ตแกว่งขึ้นลงน้อยที่สุดในอดีต"
+  ],
+  "kpi_ret_baht": [
+    "{a} ≈ {va} · {b} ≈ {vb} a year on {cap}, if it matched the past average. Not a promise.",
+    "{a} ≈ {va} · {b} ≈ {vb} ต่อปี จากเงิน {cap} ถ้าเป็นเหมือนค่าเฉลี่ยในอดีต ไม่ใช่คำสัญญา"
+  ],
+  "kpi_sharpe_sub": [
+    "For comparing portfolios or stocks: higher means more return for the swings. Below zero means it earned less in the past than the near-riskless rate ({rf}).",
+    "ใช้เทียบระหว่างพอร์ตหรือระหว่างหุ้น ยิ่งสูงยิ่งได้ผลตอบแทนคุ้มกับการแกว่ง ถ้าติดลบ แปลว่าในอดีตได้น้อยกว่าผลตอบแทนแบบแทบไม่มีความเสี่ยง ({rf})"
+  ],
+  "rf_help": [
+    "The return you could earn with almost no risk, e.g. a US Treasury yield of about 4%. It is used for the Sharpe ratio and the Max Sharpe portfolio, and does not affect the Min Variance portfolio. If unsure, keep the default.",
+    "ผลตอบแทนที่ได้โดยแทบไม่มีความเสี่ยง เช่น พันธบัตรรัฐบาล (ดอกเบี้ยพันธบัตรสหรัฐฯ ประมาณ 4%) ใช้คำนวณค่าชาร์ปและพอร์ตชาร์ปสูงสุด ไม่มีผลกับพอร์ตเสี่ยงต่ำสุด ถ้าไม่แน่ใจ ใช้ค่าเริ่มต้นได้เลย"
+  ],
+  "tip_period": [
+    "What does the period change?",
+    "ช่วงเวลานี้มีผลอย่างไร?"
+  ],
+  "period_help": [
+    "Everything is calculated from prices in this period. A long period includes both rising and falling markets; a short one only reflects recent events.",
+    "แอปใช้ราคาช่วงนี้คำนวณทุกอย่าง ช่วงยาวจะรวมทั้งช่วงตลาดขึ้นและตลาดลง ส่วนช่วงสั้นสะท้อนแค่เหตุการณ์ล่าสุด"
+  ],
+  "prices_title": [
+    "Daily closing prices, adjusted for dividends and splits so they compare fairly",
+    "ราคาปิดแต่ละวัน ปรับรวมเงินปันผลและการแตกหุ้นแล้ว เพื่อให้เทียบกันได้ตรง"
+  ],
+  "th_delta_short": [
+    "Difference",
+    "ต่างกัน"
+  ],
+  "th_delta_order": [
+    "{a} % minus {b} %",
+    "% ของ{a} ลบ % ของ{b}"
+  ],
+  "alloc_caption": [
+    "Amount = weight × investment capital. Dollar figures are converted at the exchange rate in your settings, for display only; they don't affect how the weights are calculated.",
+    "จำนวนเงิน = สัดส่วน × เงินลงทุน ตัวเลขดอลลาร์แปลงจากอัตราแลกเปลี่ยนที่ตั้งไว้ ใช้แสดงผลอย่างเดียว ไม่มีผลกับการคำนวณสัดส่วน"
+  ],
+  "corr_caption": [
+    "Do the stocks move in the same direction? Close to +1 = they move together, close to 0 = unrelated, close to −1 = they move in opposite directions. Stocks that rarely move together (close to 0) make a portfolio swing less; that is why the app mixes several stocks.",
+    "(ดูว่าหุ้นเคลื่อนไหวไปในทิศทางเดียวกันหรือไม่) ค่าใกล้ +1 = ไปทางเดียวกัน, ใกล้ 0 = ไม่เกี่ยวกัน, ใกล้ −1 = สวนทางกัน หุ้นที่ไม่ค่อยขึ้นลงพร้อมกัน (ค่าใกล้ 0) ช่วยให้พอร์ตแกว่งน้อยลง นี่คือเหตุผลที่แอปผสมหุ้นหลายตัว"
   ]
 }
