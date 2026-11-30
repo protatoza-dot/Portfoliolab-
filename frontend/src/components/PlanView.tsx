@@ -3,7 +3,7 @@ import { useI18n } from "../lib/i18n";
 import { apportion, money, type Ccy } from "../lib/money";
 import { applyPreset, checkAmount, checkPct, moneyFit, niceRange, niceSpan, type FieldCheck } from "../lib/planInputs";
 import { PLAN_MAX_AMOUNT } from "../lib/planUrl";
-import { project, planStats, type Assumption, type Contributions, type Projection, type Stats } from "../lib/projection";
+import { project, planStats, type Contributions, type Projection, type Stats } from "../lib/projection";
 import type { Plan, PortfolioKey, Result } from "../lib/types";
 import { PrevTag } from "./Banners";
 import { IconChevron, IconInfo } from "./Icons";
@@ -31,7 +31,7 @@ interface Props {
   capital: number;
   colors: Record<string, string>;
   previous: boolean;
-  /** The plan's headline (cautious view) for the band; null while the plan is empty. */
+  /** The plan's headline for the band; null while the plan is empty. */
   onHead: (h: PlanHead | null) => void;
 }
 
@@ -140,7 +140,8 @@ function PlanField({
 
 /**
  * My plan: the user types how much goes into each stock; the tab shows where such a mix could go in 1–10 years as a
- * cautious range with the "as history went" range drawn over it, compares it with the two formula portfolios
+ * range computed from each stock's past average return (one view, owner decision 2026-12-01: the cautious view was
+ * removed), compares it with the two formula portfolios
  * (flagged as fitted on the same data), and places all three on a return-versus-risk map. Illustrative only.
  */
 export function PlanView({ result, plan, onPlan, capital, colors, previous, onHead }: Props) {
@@ -149,8 +150,6 @@ export function PlanView({ result, plan, onPlan, capital, colors, previous, onHe
   const ccy = plan.ccy;
   const sym = ccy === "THB" ? "฿" : "$";
   const tickers = result.tickers;
-  // One view at a time (owner decision): the chart and the comparison table always show the same assumption.
-  const [view, setView] = useState<Assumption>("cautious");
   const [undo, setUndo] = useState<Record<string, number> | null>(null);
 
   // The plan holds exactly what the user typed: a blank field is 0, nothing is pre-filled.
@@ -188,12 +187,8 @@ export function PlanView({ result, plan, onPlan, capital, colors, previous, onHe
   const key = JSON.stringify([weights, total, plan.years, contrib, result.lastDay]);
   const sims = useMemo(() => {
     if (total <= 0) return null;
-    const run = (w: number[], a: Assumption) => project(w, stats, a, plan.years, total, contrib);
-    return {
-      mine: { hist: run(weights, "hist"), cautious: run(weights, "cautious") },
-      max: { hist: run(result.weights.max, "hist"), cautious: run(result.weights.max, "cautious") },
-      min: { hist: run(result.weights.min, "hist"), cautious: run(result.weights.min, "cautious") },
-    };
+    const run = (w: number[]) => project(w, stats, "hist", plan.years, total, contrib);
+    return { mine: run(weights), max: run(result.weights.max), min: run(result.weights.min) };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key, stats]);
 
@@ -201,7 +196,7 @@ export function PlanView({ result, plan, onPlan, capital, colors, previous, onHe
   const m = (v: number) => moneyFit(v, ccy, lang);
 
   // The band shows this plan's answer while the tab is open (and drops it when the tab closes).
-  const head = sims ? end(sims.mine.cautious) : null;
+  const head = sims ? end(sims.mine) : null;
   const headKey = head ? [head.p50, head.p10, head.p90, head.paid, plan.years].join() : "";
   useEffect(() => {
     onHead(head ? { mid: head.p50, lo: head.p10, hi: head.p90, paid: head.paid, years: plan.years } : null);
@@ -283,6 +278,7 @@ export function PlanView({ result, plan, onPlan, capital, colors, previous, onHe
               <span>{t("plan_total")}</span>
               <strong className="num">{m(total)}</strong>
             </p>
+            <p className="hint plan-total__hint">{t("plan_total_hint")}</p>
 
             <label className="lbl plan-years">
               <span className="lbl__row">
@@ -379,10 +375,7 @@ export function PlanView({ result, plan, onPlan, capital, colors, previous, onHe
             {sims && (
               <p className="plan-live" aria-live="polite">
                 <span className="plan-live__k">{t("plan_live", { span: span(plan.years) })}</span>
-                <strong className="num">{m(end(sims.mine.cautious).p50)}</strong>
-                <span className="plan-live__tag">{t("plan_cautious_short")}</span>
-                <span className="num plan-live__hist">{m(end(sims.mine.hist).p50)}</span>
-                <span className="plan-live__tag">{t("plan_hist_short")}</span>
+                <strong className="num">{m(end(sims.mine).p50)}</strong>
               </p>
             )}
           </div>
@@ -399,25 +392,17 @@ export function PlanView({ result, plan, onPlan, capital, colors, previous, onHe
                 <div className="card plan-chart">
                   <div className="plan-chart__head">
                     <p className="plan-chart__title">{t("plan_chart_title", { span: span(plan.years) })}</p>
-                    <span className="seg seg--sm" role="radiogroup" aria-label={t("plan_assumption")}>
-                      {(["cautious", "hist"] as Assumption[]).map((a) => (
-                        <button key={a} type="button" role="radio" aria-checked={view === a} className={`seg__btn${view === a ? " is-on" : ""}`} onClick={() => setView(a)}>
-                          <span className={`plan-key plan-key--${a} plan-key--sm`} aria-hidden />
-                          {a === "cautious" ? t("plan_cautious") : t("plan_hist")}
-                        </button>
-                      ))}
-                    </span>
                   </div>
                   {/* What the shown view assumes, and how to read the chart, before the numbers. */}
                   <p className="plan-howto">
-                    <strong>{view === "cautious" ? t("plan_cautious_note") : t("plan_hist_note")}</strong>{" "}
+                    <strong>{t("plan_basis_note")}</strong>{" "}
                     {t("plan_howto")} <a href="#plan-as-h" className="link-btn">{t("plan_howto_link")}</a>
                   </p>
-                  <FanChart p={view === "cautious" ? sims.mine.cautious : sims.mine.hist} kind={view} ccy={ccy} />
+                  <FanChart p={sims.mine} ccy={ccy} />
                   <p className="hint plan-chart__note">{t("plan_lines_note")}</p>
                 </div>
 
-                {/* One horizon line for all three cards; short labels; cautious leads (accent), history follows (quiet). */}
+                {/* One horizon line for all three cards; one figure each, the same simulation as the chart. */}
                 <p className="plan-kpis__head">{t("plan_kpis_head", { span: span(plan.years) })}</p>
                 <div className="plan-kpis">
                   {[
@@ -427,20 +412,13 @@ export function PlanView({ result, plan, onPlan, capital, colors, previous, onHe
                   ].map((row) => (
                     <div key={row.k} className="card plan-kpi">
                       <span className="plan-kpi__label">{t(row.k)}</span>
-                      <span className="plan-kpi__pair">
-                        <span className="plan-kpi__v plan-kpi__v--cautious num">{row.f(sims.mine.cautious)}</span>
-                        <span className="plan-kpi__tag"><span className="plan-key plan-key--cautious plan-key--sm" aria-hidden /> {t("plan_cautious_short")}</span>
-                      </span>
-                      <span className="plan-kpi__pair">
-                        <span className="plan-kpi__v plan-kpi__v--hist num">{row.f(sims.mine.hist)}</span>
-                        <span className="plan-kpi__tag"><span className="plan-key plan-key--hist plan-key--sm" aria-hidden /> {t("plan_hist_short")}</span>
-                      </span>
+                      <span className="plan-kpi__v num">{row.f(sims.mine)}</span>
+                      {row.k === "plan_kpi_loss" && <span className="plan-kpi__note">{t("plan_loss_note")}</span>}
                     </div>
                   ))}
                 </div>
                 <p className="plan-paidline">
-                  {t("plan_paid_total", { span: span(plan.years) })} <strong className="num">{m(end(sims.mine.hist).paid)}</strong>
-                  <span className="plan-foot">{t("plan_loss_foot")}</span>
+                  {t(contrib.monthly > 0 ? "plan_paid_total_dca" : "plan_paid_total", { span: span(plan.years) })} <strong className="num">{m(end(sims.mine).paid)}</strong>
                 </p>
               </>
             )}
@@ -457,9 +435,6 @@ export function PlanView({ result, plan, onPlan, capital, colors, previous, onHe
             <IconChevron size={20} className="plan-fold__chev" />
           </summary>
           <div className="plan-fold__body">
-          <p className="plan-cmp__view">
-            <span className={`plan-key plan-key--${view} plan-key--sm`} aria-hidden /> {t("plan_cmp_view", { v: view === "cautious" ? t("plan_cautious") : t("plan_hist") })}
-          </p>
           <p className="plan-fitted">
             <IconInfo size={15} /> {t("plan_fitted")}
           </p>
@@ -471,7 +446,6 @@ export function PlanView({ result, plan, onPlan, capital, colors, previous, onHe
                     <th scope="col" className="tbl__first">{t("plan_col_plan")}</th>
                     <th scope="col" className="col-rv">
                       {t("th_s_ret")}
-                      <span className="th-sub">{view === "cautious" ? t("plan_cautious_short") : t("plan_hist_short")}</span>
                     </th>
                     <th scope="col" className="col-rv">{t("th_s_vol")}</th>
                     <th scope="col">{t("plan_col_mid")}</th>
@@ -487,7 +461,7 @@ export function PlanView({ result, plan, onPlan, capital, colors, previous, onHe
                       ["min", t("pf_min_short")],
                     ] as ["mine" | PortfolioKey, string][]
                   ).map(([k, name]) => {
-                    const p = sims[k][view];
+                    const p = sims[k];
                     return (
                       <tr key={k} className={k === "mine" ? "plan-tr--mine" : ""}>
                         <th scope="row" className="tbl__first">
@@ -506,7 +480,7 @@ export function PlanView({ result, plan, onPlan, capital, colors, previous, onHe
             </div>
           </div>
           <p className="caption">{t("plan_cmp_caption", { span: span(plan.years) })}</p>
-          <Tip text={t("terms_text")} label={t("terms_label")} />
+          <Tip text={t("plan_terms_text")} label={t("terms_label")} />
           </div>
         </details>
       )}
@@ -545,10 +519,10 @@ export function PlanView({ result, plan, onPlan, capital, colors, previous, onHe
 }
 
 /**
- * One view at a time, drawn as four lines: good case (p90) and bad case (p10) thin, middle case (p50) thick, money put
+ * The plan's range drawn as four lines: good case (p90) and bad case (p10) thin, middle case (p50) thick, money put
  * in dashed. The end of each line carries its own label and figure, so there is no legend to decode.
  */
-function FanChart({ p, kind, ccy }: { p: Projection; kind: Assumption; ccy: Ccy }) {
+function FanChart({ p, ccy }: { p: Projection; ccy: Ccy }) {
   const { t, lang } = useI18n();
   const [box, W] = useWidth<HTMLDivElement>();
   const H = W < 520 ? 260 : 310;
@@ -594,12 +568,12 @@ function FanChart({ p, kind, ccy }: { p: Projection; kind: Assumption; ccy: Ccy 
   return (
     <div ref={box} className="chart-box">
       <svg
-        className={`fan fan--${kind}`}
+        className="fan"
         width={W}
         height={H}
         viewBox={`0 0 ${W} ${H}`}
         role="img"
-        aria-label={t(kind === "cautious" ? "plan_chart_aria" : "plan_chart_aria_hist", { n: years, mid: fmt(last.p50), lo: fmt(last.p10), hi: fmt(last.p90), paid: fmt(last.paid) })}
+        aria-label={t("plan_chart_aria", { n: years, mid: fmt(last.p50), lo: fmt(last.p10), hi: fmt(last.p90), paid: fmt(last.paid) })}
       >
         {ticks.map((v) => (
           <g key={v}>

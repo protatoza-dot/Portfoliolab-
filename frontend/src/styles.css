@@ -570,6 +570,7 @@ section > .section-title { margin-bottom: 14px; }
 .plan-row__pct { text-align: right; font-size: 14px; color: var(--ink-2); }
 .plan-total { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-2); }
 .plan-total strong { font-size: 18px; color: var(--ink); }
+.plan-total__hint { margin: 4px 0 0; }
 .plan-dca { display: flex; flex-direction: column; gap: 10px; padding-top: 12px; border-top: 1px solid var(--line); }
 .plan-dca__body { display: flex; flex-direction: column; gap: 10px; padding-left: 28px; }
 /* Unit switch and its field share one row; the hint sits under them. */
@@ -651,6 +652,7 @@ section > .section-title { margin-bottom: 14px; }
 .plan-kpi__v--cautious { color: var(--ink); }
 .plan-kpi__v--hist { color: var(--ink-2); font-size: 16px; font-weight: 600; }
 .plan-kpi__tag { font-size: 12px; color: var(--muted); }
+.plan-kpi__note { font-size: 12px; color: var(--muted); }
 .plan-paidline { font-size: 14px; color: var(--ink-2); }
 .plan .tbl tr.plan-tr--mine > th, .plan .tbl tr.plan-tr--mine > td { background: color-mix(in srgb, var(--brand) 7%, var(--card)); }
 .plan-dot { display: inline-block; width: 10px; height: 10px; background: var(--ink); transform: rotate(45deg); margin-right: 2px; }
