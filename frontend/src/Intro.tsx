@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { DonutRing } from "./components/Donut";
-import { IconCheck, IconChevron, IconClock, IconClose, IconLogo, IconMoon, IconSearch, IconSun } from "./components/Icons";
+import { IconCheck, IconChevron, IconClock, IconClose, IconHelp, IconLogo, IconMoon, IconSearch, IconSun } from "./components/Icons";
+import { CONTACT_URL } from "./lib/contact";
 import { SplitDemo } from "./components/intro/SplitDemo";
 import { useI18n } from "./lib/i18n";
 import { apportion, money } from "./lib/money";
@@ -53,6 +54,9 @@ export default function Intro() {
             <a href="#faq">{t("intro_nav_faq")}</a>
           </nav>
           <div className="topbar__tools">
+            <a className="icon-btn icon-btn--band" href={CONTACT_URL} target="_blank" rel="noopener noreferrer" aria-label={t("cta_contact_aria")} title={t("cta_contact")}>
+              <IconHelp size={18} />
+            </a>
             <div className="seg seg--top" role="radiogroup" aria-label={t("lang_label")}>
               {(["en", "th"] as Lang[]).map((l) => (
                 <button key={l} type="button" role="radio" aria-checked={lang === l} className={`seg__btn${lang === l ? " is-on" : ""}`} onClick={() => setLang(l)}>

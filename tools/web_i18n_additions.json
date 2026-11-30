@@ -1262,5 +1262,13 @@
   "plan_months_n": [
     "{n} months",
     "{n} เดือน"
+  ],
+  "cta_contact": [
+    "Ask a question / contact us",
+    "ถามข้อสงสัย / ติดต่อเรา"
+  ],
+  "cta_contact_aria": [
+    "Ask a question / contact us (opens a form in a new tab)",
+    "ถามข้อสงสัย / ติดต่อเรา (เปิดแบบฟอร์มในแท็บใหม่)"
   ]
 }

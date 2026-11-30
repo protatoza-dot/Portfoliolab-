@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
 import { useI18n } from "../lib/i18n";
 import type { Lang, Theme, View } from "../lib/types";
-import { IconBook, IconLogo, IconMoon, IconSun } from "./Icons";
+import { CONTACT_URL } from "../lib/contact";
+import { IconBook, IconHelp, IconLogo, IconMoon, IconSun } from "./Icons";
 
 interface Props {
   view: View;
@@ -48,6 +49,9 @@ export function TopBar({ view, onView, showTabs, theme, onTheme, onGuide }: Prop
           <button type="button" className="icon-btn icon-btn--band" onClick={onGuide} aria-label={t("cta_guide")} title={t("cta_guide")}>
             <IconBook size={18} />
           </button>
+          <a className="icon-btn icon-btn--band" href={CONTACT_URL} target="_blank" rel="noopener noreferrer" aria-label={t("cta_contact_aria")} title={t("cta_contact")}>
+            <IconHelp size={18} />
+          </a>
           <div className="seg seg--top" role="radiogroup" aria-label={t("lang_label")}>
             {(["en", "th"] as Lang[]).map((l) => (
               <button key={l} type="button" role="radio" aria-checked={lang === l} className={`seg__btn${lang === l ? " is-on" : ""}`} onClick={() => setLang(l)}>

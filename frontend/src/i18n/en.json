@@ -472,5 +472,7 @@
   "plan_yr_col_paid": "Put in so far",
   "plan_yr_col_mid": "Likely value",
   "plan_yr_note": "\"Likely value\" is the middle of thousands of simulations: half end higher, half end lower. Not a promise.",
-  "plan_months_n": "{n} months"
+  "plan_months_n": "{n} months",
+  "cta_contact": "Ask a question / contact us",
+  "cta_contact_aria": "Ask a question / contact us (opens a form in a new tab)"
 }
