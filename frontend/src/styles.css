@@ -722,6 +722,10 @@ section > .section-title { margin-bottom: 14px; }
 }
 @media (max-width: 520px) {
   .brand__name { font-size: 17px; }
+  /* Two labelled buttons + language + theme must fit one row at 360px. */
+  .topbar__tools { gap: 6px; }
+  .icon-btn--label { gap: 4px; padding: 0 9px 0 7px; font-size: 13px; }
+  .seg--top .seg__btn { padding: 7px 10px; }
   .stock-grid { grid-template-columns: minmax(0, 1fr); }
   .stock__amt { font-size: 22px; margin-top: 6px; }
   /* Compact stock cards on phones so the donuts and comparison are not screens away. */

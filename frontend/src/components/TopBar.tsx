@@ -46,8 +46,9 @@ export function TopBar({ view, onView, showTabs, theme, onTheme, onGuide }: Prop
           </nav>
         )}
         <div className="topbar__tools">
-          <button type="button" className="icon-btn icon-btn--band" onClick={onGuide} aria-label={t("cta_guide")} title={t("cta_guide")}>
+          <button type="button" className="icon-btn icon-btn--band icon-btn--label" onClick={onGuide} title={t("cta_guide")}>
             <IconBook size={18} />
+            <span>{t("cta_guide")}</span>
           </button>
           <a className="icon-btn icon-btn--band icon-btn--label" href={CONTACT_URL} target="_blank" rel="noopener noreferrer" aria-label={t("cta_contact_aria")} title={t("cta_contact")}>
             <IconHelp size={18} />
