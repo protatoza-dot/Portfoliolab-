@@ -107,6 +107,8 @@ html:lang(th) body { line-height: 1.7; }
 .icon-btn:hover { background: var(--card-2); }
 .icon-btn--band { border-color: rgba(255, 255, 255, 0.28); background: rgba(255, 255, 255, 0.12); color: #fff; }
 .icon-btn--band:hover { background: rgba(255, 255, 255, 0.22); }
+/* Icon + word (the contact button): same height and colours, sized to its label. */
+.icon-btn--label { display: inline-flex; width: auto; gap: 6px; padding: 0 14px 0 11px; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
 
 /* ---------------- Segmented controls ---------------- */
 .seg { display: inline-flex; padding: 4px; border-radius: 999px; background: var(--card-2); border: 1px solid var(--line); }

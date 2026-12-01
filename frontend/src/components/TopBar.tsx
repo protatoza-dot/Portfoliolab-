@@ -49,8 +49,9 @@ export function TopBar({ view, onView, showTabs, theme, onTheme, onGuide }: Prop
           <button type="button" className="icon-btn icon-btn--band" onClick={onGuide} aria-label={t("cta_guide")} title={t("cta_guide")}>
             <IconBook size={18} />
           </button>
-          <a className="icon-btn icon-btn--band" href={CONTACT_URL} target="_blank" rel="noopener noreferrer" aria-label={t("cta_contact_aria")} title={t("cta_contact")}>
+          <a className="icon-btn icon-btn--band icon-btn--label" href={CONTACT_URL} target="_blank" rel="noopener noreferrer" aria-label={t("cta_contact_aria")} title={t("cta_contact")}>
             <IconHelp size={18} />
+            <span>{t("cta_contact_short")}</span>
           </a>
           <div className="seg seg--top" role="radiogroup" aria-label={t("lang_label")}>
             {(["en", "th"] as Lang[]).map((l) => (

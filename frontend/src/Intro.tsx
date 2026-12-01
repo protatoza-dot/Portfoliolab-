@@ -54,8 +54,9 @@ export default function Intro() {
             <a href="#faq">{t("intro_nav_faq")}</a>
           </nav>
           <div className="topbar__tools">
-            <a className="icon-btn icon-btn--band" href={CONTACT_URL} target="_blank" rel="noopener noreferrer" aria-label={t("cta_contact_aria")} title={t("cta_contact")}>
+            <a className="icon-btn icon-btn--band icon-btn--label" href={CONTACT_URL} target="_blank" rel="noopener noreferrer" aria-label={t("cta_contact_aria")} title={t("cta_contact")}>
               <IconHelp size={18} />
+              <span>{t("cta_contact_short")}</span>
             </a>
             <div className="seg seg--top" role="radiogroup" aria-label={t("lang_label")}>
               {(["en", "th"] as Lang[]).map((l) => (

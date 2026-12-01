@@ -498,7 +498,7 @@ function PlanResult({ p, years, money: m, span }: { p: Projection; years: number
         )}
       </p>
       <div className="table-scroll">
-        <table className="tbl plan-years-tbl">
+        <table className="tbl tbl--wrap-head plan-years-tbl">
           <thead>
             <tr>
               <th scope="col" className="tbl__first">{t("plan_yr_col_t")}</th>

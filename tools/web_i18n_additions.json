@@ -932,8 +932,8 @@
     "สมมติว่าหุ้นแต่ละตัวได้ผลตอบแทนเฉลี่ยเท่าอดีต การแกว่งของราคาและการขึ้นลงพร้อมกันของหุ้นใช้ตามอดีต"
   ],
   "plan_as_3": [
-    "The app simulates thousands of possible futures month by month; the \"likely value\" is the middle of them. Real markets have sharper crashes than this model shows.",
-    "แอปจำลองอนาคตที่เป็นไปได้หลายพันแบบทีละเดือน ตัวเลข \"น่าจะมี\" คือค่ากลางของการจำลองเหล่านั้น ตลาดจริงตกแรงกว่าที่แบบจำลองนี้แสดงได้"
+    "The app simulates thousands of possible futures month by month; the \"estimated portfolio value\" is the middle of them. Real markets have sharper crashes than this model shows.",
+    "แอปจำลองอนาคตที่เป็นไปได้หลายพันแบบทีละเดือน \"มูลค่าพอร์ตโดยประมาณ\" คือค่ากลางของการจำลองเหล่านั้น ตลาดจริงตกแรงกว่าที่แบบจำลองนี้แสดงได้"
   ],
   "plan_as_4": [
     "Fees, taxes, inflation and exchange-rate changes are not included, and it assumes you keep moving money between stocks to get back to your original proportions.",
@@ -980,8 +980,8 @@
     "เอาออกจากแผน"
   ],
   "plan_live": [
-    "Likely value after {span}",
-    "น่าจะมีเมื่อครบ {span}"
+    "Estimated portfolio value after {span}",
+    "มูลค่าพอร์ตโดยประมาณเมื่อครบ {span}"
   ],
   "plan_empty_title": [
     "Start by typing an amount",
@@ -996,16 +996,16 @@
     "ปี"
   ],
   "plan_col_mid": [
-    "Likely value",
-    "น่าจะมี"
+    "Estimated portfolio value",
+    "มูลค่าพอร์ตโดยประมาณ"
   ],
   "plan_col_bad": [
     "Bad case (1 in 10)",
     "กรณีแย่ (1 ใน 10)"
   ],
   "plan_col_loss": [
-    "Chance of ending below what you put in",
-    "โอกาสจบต่ำกว่าเงินที่ใส่"
+    "Chance of ending below total invested",
+    "โอกาสต่ำกว่าเงินลงทุนสะสม"
   ],
   "plan_fitted": [
     "The two formula portfolios were calculated to fit these exact past prices, so they have an edge in this table. They may not do as well in future. Don't judge your plan on this table alone.",
@@ -1056,16 +1056,16 @@
     "หุ้นสหรัฐที่ถือเป็นเงินบาทยังขึ้นลงตามค่าเงินได้อีก ช่วงในหน้านี้ไม่ได้รวมส่วนนั้น"
   ],
   "plan_band_label": [
-    "In {span}, your money would likely be about",
-    "ในอีก {span} เงินของคุณน่าจะมีประมาณ"
+    "Estimated portfolio value after {span}",
+    "มูลค่าพอร์ตโดยประมาณเมื่อครบ {span}"
   ],
   "plan_band_label_empty": [
     "My plan",
     "แผนของฉัน"
   ],
   "plan_band_sub": [
-    "You put in {paid} · {loss}% chance of ending below that (before inflation)",
-    "ใส่ไปรวม {paid} · โอกาสจบต่ำกว่าเงินที่ใส่ {loss}% (ยังไม่หักเงินเฟ้อ)"
+    "Total invested {paid} · {loss}% chance of ending below it (before inflation)",
+    "เงินลงทุนสะสม {paid} · โอกาสต่ำกว่าเงินลงทุนสะสม {loss}% (ยังไม่หักเงินเฟ้อ)"
   ],
   "plan_band_sub_empty": [
     "Type amounts below and the middle case shows here.",
@@ -1224,40 +1224,40 @@
     "ยังไม่หักเงินเฟ้อ"
   ],
   "plan_terms_text": [
-    "Expected return / yr: the average yearly return used in the simulation · Volatility / yr: how much the price swings in a year · Likely value: the middle of the simulations, half end higher · Chance of ending below money put in: the share of simulations that end below the total you put in",
-    "ผลตอบแทนคาดหวัง/ปี: ผลตอบแทนเฉลี่ยต่อปีที่ใช้จำลอง · ความผันผวน/ปี: ราคาแกว่งมากแค่ไหนในหนึ่งปี · น่าจะมี: ค่ากลางของการจำลอง ครึ่งหนึ่งจบสูงกว่านี้ · โอกาสจบต่ำกว่าเงินที่ใส่: สัดส่วนของการจำลองที่จบต่ำกว่าเงินที่ใส่รวม"
+    "Expected return / yr: the average yearly return used in the simulation · Volatility / yr: how much the price swings in a year · Estimated portfolio value: the middle of the simulations, half end higher · Chance of ending below total invested: the share of simulations that end below the total invested",
+    "ผลตอบแทนคาดหวัง/ปี: ผลตอบแทนเฉลี่ยต่อปีที่ใช้จำลอง · ความผันผวน/ปี: ราคาแกว่งมากแค่ไหนในหนึ่งปี · มูลค่าพอร์ตโดยประมาณ: ค่ากลางของการจำลอง ครึ่งหนึ่งจบสูงกว่านี้ · โอกาสต่ำกว่าเงินลงทุนสะสม: สัดส่วนของการจำลองที่จบต่ำกว่าเงินลงทุนสะสม"
   ],
   "plan_result_title": [
     "How your money grows",
     "เงินของคุณโตอย่างไร"
   ],
   "plan_bar_paid": [
-    "Money put in {v}",
-    "เงินที่ใส่ {v}"
+    "Total invested {v}",
+    "เงินลงทุนสะสม {v}"
   ],
   "plan_bar_growth": [
-    "Growth {v}",
-    "งอกเงย {v}"
+    "Estimated gain {v}",
+    "ผลตอบแทนโดยประมาณ {v}"
   ],
   "plan_bar_short": [
-    "Below money put in by {v}",
-    "ต่ำกว่าเงินที่ใส่ {v}"
+    "Below total invested by {v}",
+    "ต่ำกว่าเงินลงทุนสะสม {v}"
   ],
   "plan_yr_col_t": [
     "After",
     "เมื่อครบ"
   ],
   "plan_yr_col_paid": [
-    "Put in so far",
-    "เงินที่ใส่สะสม"
+    "Total invested",
+    "เงินลงทุนสะสม"
   ],
   "plan_yr_col_mid": [
-    "Likely value",
-    "น่าจะมี"
+    "Estimated portfolio value",
+    "มูลค่าพอร์ตโดยประมาณ"
   ],
   "plan_yr_note": [
-    "\"Likely value\" is the middle of thousands of simulations: half end higher, half end lower. Not a promise.",
-    "\"น่าจะมี\" คือค่ากลางจากการจำลองหลายพันแบบ ครึ่งหนึ่งจบสูงกว่านี้ อีกครึ่งจบต่ำกว่า ไม่ใช่คำสัญญา"
+    "\"Estimated portfolio value\" is the middle of thousands of simulations: half end higher, half end lower. Not a promise.",
+    "\"มูลค่าพอร์ตโดยประมาณ\" คือค่ากลางจากการจำลองหลายพันแบบ ครึ่งหนึ่งจบสูงกว่านี้ อีกครึ่งจบต่ำกว่า ไม่ใช่คำสัญญา"
   ],
   "plan_months_n": [
     "{n} months",
@@ -1290,5 +1290,9 @@
   "src_link_aria": [
     "See {tk} price history on Yahoo Finance (opens in a new tab)",
     "ดูราคาย้อนหลังของ {tk} บน Yahoo Finance (เปิดแท็บใหม่)"
+  ],
+  "cta_contact_short": [
+    "Ask us",
+    "สอบถาม"
   ]
 }
