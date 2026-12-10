@@ -480,5 +480,8 @@
   "src_note": "Yahoo อาจปรับราคาย้อนหลังเมื่อมีปันผลหรือแตกหุ้น ตัวเลขจึงอาจต่างกันเล็กน้อย",
   "src_links": "ดูราคาย้อนหลังของแต่ละตัวบน Yahoo Finance:",
   "src_link_aria": "ดูราคาย้อนหลังของ {tk} บน Yahoo Finance (เปิดแท็บใหม่)",
-  "cta_contact_short": "สอบถาม"
+  "cta_contact_short": "สอบถาม",
+  "intro_video_label": "คลิปแนะนำ PortfolioLab",
+  "intro_video_sound": "เปิดเสียง",
+  "intro_video_cap": "คลิปแนะนำ 1 นาทีครึ่ง"
 }

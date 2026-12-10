@@ -480,5 +480,8 @@
   "src_note": "Yahoo may revise past prices after dividends or splits, so figures can differ slightly.",
   "src_links": "See each one's price history on Yahoo Finance:",
   "src_link_aria": "See {tk} price history on Yahoo Finance (opens in a new tab)",
-  "cta_contact_short": "Ask us"
+  "cta_contact_short": "Ask us",
+  "intro_video_label": "PortfolioLab intro video",
+  "intro_video_sound": "Turn on sound",
+  "intro_video_cap": "1.5-minute intro · Thai voice with Thai subtitles"
 }

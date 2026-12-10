@@ -72,6 +72,9 @@ export const IconTune = ({ size, ...p }: P) => (
 export const IconSplit = ({ size, ...p }: P) => (
   <svg {...base(size)} {...p}><rect x="3" y="4" width="18" height="6" rx="3" /><path d="M7 14v6M12 14v6M17 14v6" /></svg>
 );
+export const IconSound = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" /><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" /></svg>
+);
 export const IconLogo = ({ size = 28 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden focusable="false">
     <rect width="32" height="32" rx="9" fill="#fff" />

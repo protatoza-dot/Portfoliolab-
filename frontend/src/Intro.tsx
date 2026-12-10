@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { DonutRing } from "./components/Donut";
 import { IconCheck, IconChevron, IconClock, IconClose, IconHelp, IconLogo, IconMoon, IconSearch, IconSun } from "./components/Icons";
 import { CONTACT_URL } from "./lib/contact";
+import { IntroVideo } from "./components/intro/IntroVideo";
 import { SplitDemo } from "./components/intro/SplitDemo";
 import { useI18n } from "./lib/i18n";
 import { apportion, money } from "./lib/money";
@@ -91,7 +92,8 @@ export default function Intro() {
                 <li><IconCheck size={15} /> {t("intro_fact_lang")}</li>
               </ul>
             </div>
-            <SplitDemo colors={colors} />
+            {/* Owner decision 2026-12-11: the promo clip plays here on arrival; the live split moved to "What it does". */}
+            <IntroVideo />
           </div>
         </section>
 
@@ -99,6 +101,9 @@ export default function Intro() {
           <div className="isec__inner">
             <h2 id="what-h" className="isec__title">{t("intro_what_title")}</h2>
             <p className="isec__lead">{t("intro_what_lead")}</p>
+            <div className="what-demo">
+              <SplitDemo colors={colors} />
+            </div>
 
             <div className="feat">
               <div className="feat__text">
