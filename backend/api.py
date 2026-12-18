@@ -1,5 +1,5 @@
 """
-PortfolioLab Web API (FastAPI).
+Pep Lab API (FastAPI).
 
 Thin layer over portfolio_core: it validates, fetches (with the same one-hour cache the Streamlit app uses),
 optimises, and streams the real progress steps to the browser as Server-Sent Events. It also serves the built
@@ -28,7 +28,7 @@ from pydantic import BaseModel, Field
 
 import portfolio_core as core
 
-app = FastAPI(title="PortfolioLab API", docs_url="/api/docs", openapi_url="/api/openapi.json")
+app = FastAPI(title="Pep Lab API", docs_url="/api/docs", openapi_url="/api/openapi.json")
 app.add_middleware(GZipMiddleware, minimum_size=1024)
 
 CACHE_TTL = 3600            # seconds: the same one-hour cache as the Streamlit app

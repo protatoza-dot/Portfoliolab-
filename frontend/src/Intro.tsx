@@ -17,7 +17,7 @@ function readTheme(): Theme {
   return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
 }
 
-/** "/": what PortfolioLab does, who it suits (and does not), how it works, and the way into the app. */
+/** "/": what Pep Lab does, who it suits (and does not), how it works, and the way into the app. */
 export default function Intro() {
   const { t, html, lang, setLang } = useI18n();
   const [theme, setTheme] = useState<Theme>(readTheme);
@@ -44,9 +44,9 @@ export default function Intro() {
       <a className="skip" href="#main">{t("skip_link")}</a>
       <header className="topbar">
         <div className="topbar__inner">
-          <a className="brand" href="/" aria-label="PortfolioLab">
+          <a className="brand" href="/" aria-label="Pep Lab">
             <IconLogo />
-            <span className="brand__name">PortfolioLab</span>
+            <span className="brand__name">Pep Lab</span>
           </a>
           <nav className="intro-nav" aria-label={t("intro_nav_label")}>
             <a href="#what">{t("intro_nav_what")}</a>

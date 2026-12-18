@@ -1,4 +1,4 @@
-# PortfolioLab Web: one image, one process. Stage 1 builds the React page, stage 2 runs FastAPI and serves it.
+# Pep Lab: one image, one process. Stage 1 builds the React page, stage 2 runs FastAPI and serves it.
 
 FROM node:20-alpine AS web
 WORKDIR /web

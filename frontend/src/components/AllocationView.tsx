@@ -63,7 +63,7 @@ export function AllocationView({ result, portfolio, onPortfolio, onSummary, capi
       ]),
       ["Total", "", sum(figs.max.pct).toFixed(2), sum(figs.max.thb).toFixed(2), sum(figs.max.usd).toFixed(2), sum(figs.min.pct).toFixed(2), sum(figs.min.thb).toFixed(2), sum(figs.min.usd).toFixed(2)],
     ];
-    downloadCsv(`portfoliolab-allocation-${result.lastDay}.csv`, rows);
+    downloadCsv(`peplab-allocation-${result.lastDay}.csv`, rows);
   }
 
   return (

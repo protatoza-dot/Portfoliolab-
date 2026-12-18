@@ -424,8 +424,8 @@
     "คาดหวัง/ปี"
   ],
   "intro_doc_title": [
-    "PortfolioLab: split your money across stocks, to the exact baht",
-    "PortfolioLab: แบ่งเงินลงหุ้นแต่ละตัว ได้ตัวเลขเป๊ะทุกบาท"
+    "Pep Lab: split your money across stocks, to the exact baht",
+    "Pep Lab: แบ่งเงินลงหุ้นแต่ละตัว ได้ตัวเลขเป๊ะทุกบาท"
   ],
   "intro_nav_label": [
     "Page sections",
@@ -452,8 +452,8 @@
     "แบ่งเงินลงหุ้นแต่ละ⁠ตัว ได้ตัวเลขเป๊ะทุกบาท"
   ],
   "intro_hero_lead": [
-    "Pick the stocks you like and how much you want to invest. PortfolioLab uses Harry Markowitz's Nobel-winning method on past prices to show two ways to split your money, and exactly how much goes into each stock.",
-    "เลือกหุ้นที่สนใจกับจำนวนเงินที่อยากลงทุน PortfolioLab ใช้วิธีของ Harry Markowitz ที่ได้รางวัลโนเบล กับราคาในอดีต เพื่อเสนอวิธีแบ่งเงิน 2 แบบ และบอกว่าหุ้นแต่ละตัวควรได้เงินเท่าไรแบบเป๊ะๆ"
+    "Pick the stocks you like and how much you want to invest. Pep Lab uses Harry Markowitz's Nobel-winning method on past prices to show two ways to split your money, and exactly how much goes into each stock.",
+    "เลือกหุ้นที่สนใจกับจำนวนเงินที่อยากลงทุน Pep Lab ใช้วิธีของ Harry Markowitz ที่ได้รางวัลโนเบล กับราคาในอดีต เพื่อเสนอวิธีแบ่งเงิน 2 แบบ และบอกว่าหุ้นแต่ละตัวควรได้เงินเท่าไรแบบเป๊ะๆ"
   ],
   "intro_cta_start": [
     "Get started",
@@ -656,8 +656,8 @@
     "วิธีของ Markowitz คืออะไร อธิบายแบบง่ายๆ"
   ],
   "intro_mk_a": [
-    "<p>Stocks don't all rise and fall together. When one drops, another may hold steady. Harry Markowitz showed in 1952 that mixing stocks in the right proportions can give you more return for the same amount of ups and downs, or the same return with fewer ups and downs. He later won the Nobel Prize for it.</p><p>PortfolioLab looks at how your chosen stocks moved over the past years, then calculates the mix with the best return per unit of risk (Max Sharpe) and the mix with the smallest swings (Min Variance). It is a way to think about balance, not a prediction.</p>",
-    "<p>หุ้นแต่ละตัวไม่ได้ขึ้นลงพร้อมกันเสมอ บางตัวตก อีกตัวอาจนิ่ง Harry Markowitz แสดงไว้ตั้งแต่ปี 1952 ว่าการผสมหุ้นในสัดส่วนที่เหมาะสม จะได้ผลตอบแทนมากขึ้นในระดับความผันผวนเท่าเดิม หรือได้ผลตอบแทนเท่าเดิมโดยแกว่งน้อยลง และต่อมาเขาได้รับรางวัลโนเบลจากแนวคิดนี้</p><p>PortfolioLab ดูว่าหุ้นที่คุณเลือกเคลื่อนไหวอย่างไรในช่วงหลายปีที่ผ่านมา แล้วคำนวณสัดส่วนที่ได้ผลตอบแทนต่อความเสี่ยงดีที่สุด (ชาร์ปสูงสุด) และสัดส่วนที่ราคาแกว่งน้อยที่สุด (เสี่ยงต่ำสุด) เป็นเครื่องมือช่วยคิดเรื่องความสมดุล ไม่ใช่การทำนายอนาคต</p>"
+    "<p>Stocks don't all rise and fall together. When one drops, another may hold steady. Harry Markowitz showed in 1952 that mixing stocks in the right proportions can give you more return for the same amount of ups and downs, or the same return with fewer ups and downs. He later won the Nobel Prize for it.</p><p>Pep Lab looks at how your chosen stocks moved over the past years, then calculates the mix with the best return per unit of risk (Max Sharpe) and the mix with the smallest swings (Min Variance). It is a way to think about balance, not a prediction.</p>",
+    "<p>หุ้นแต่ละตัวไม่ได้ขึ้นลงพร้อมกันเสมอ บางตัวตก อีกตัวอาจนิ่ง Harry Markowitz แสดงไว้ตั้งแต่ปี 1952 ว่าการผสมหุ้นในสัดส่วนที่เหมาะสม จะได้ผลตอบแทนมากขึ้นในระดับความผันผวนเท่าเดิม หรือได้ผลตอบแทนเท่าเดิมโดยแกว่งน้อยลง และต่อมาเขาได้รับรางวัลโนเบลจากแนวคิดนี้</p><p>Pep Lab ดูว่าหุ้นที่คุณเลือกเคลื่อนไหวอย่างไรในช่วงหลายปีที่ผ่านมา แล้วคำนวณสัดส่วนที่ได้ผลตอบแทนต่อความเสี่ยงดีที่สุด (ชาร์ปสูงสุด) และสัดส่วนที่ราคาแกว่งน้อยที่สุด (เสี่ยงต่ำสุด) เป็นเครื่องมือช่วยคิดเรื่องความสมดุล ไม่ใช่การทำนายอนาคต</p>"
   ],
   "intro_trust_label": [
     "About the data",

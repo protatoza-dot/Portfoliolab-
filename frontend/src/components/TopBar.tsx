@@ -25,9 +25,9 @@ export function TopBar({ view, onView, showTabs, theme, onTheme, onGuide }: Prop
     <header className="topbar">
       <div className="topbar__inner">
         {/* The brand leads back to the intro page ("/"); the tool itself lives at "/app". */}
-        <a className="brand" href="/" aria-label="PortfolioLab">
+        <a className="brand" href="/" aria-label="Pep Lab">
           <IconLogo />
-          <span className="brand__name">PortfolioLab</span>
+          <span className="brand__name">Pep Lab</span>
         </a>
         {showTabs && (
           <nav className="tabs" aria-label={t("nav_label")}>

@@ -26,7 +26,7 @@ MOVE_FUNCS = [
 MOVE_CLASSES = ["TranslatableError", "InputError", "OptimError"]
 
 HEADER = '''"""
-PortfolioLab finance core, shared by the Streamlit app (เว็ปไซต์ใหม่/app.py) and the web API (api.py).
+Pep Lab finance core, shared by the Streamlit app (เว็ปไซต์ใหม่/app.py) and the web API (api.py).
 
 Moved verbatim out of app.py by tools/extract_core.py, so both apps run byte-identical maths:
 Markowitz mean-variance, SciPy SLSQP, log returns, annualised statistics, yfinance fetching, listing-date handling,

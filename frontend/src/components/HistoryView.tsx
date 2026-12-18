@@ -33,7 +33,7 @@ export function HistoryView({ result, colors, dark, previous }: Props) {
   const chartFallback = <div className="skeleton skeleton--chart" aria-hidden />;
 
   function exportPrices() {
-    downloadCsv(`portfoliolab-prices-${result.lastDay}.csv`, [
+    downloadCsv(`peplab-prices-${result.lastDay}.csv`, [
       ["Date", ...result.tickers],
       ...result.prices.dates.map((d, i) => [d, ...result.tickers.map((tk) => result.prices.series[tk][i])]),
     ]);

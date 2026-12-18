@@ -1,5 +1,5 @@
 @echo off
-REM PortfolioLab Web: one double-click starts everything on http://127.0.0.1:8000
+REM Pep Lab: one double-click starts everything on http://127.0.0.1:8000
 cd /d "%~dp0"
 
 echo [1/3] Checking Python packages...
@@ -20,7 +20,7 @@ if not exist frontend\dist\index.html (
   echo [2/3] Web page already built. Delete frontend\dist to rebuild.
 )
 
-echo [3/3] Starting PortfolioLab on http://127.0.0.1:8000  ^(close this window to stop^)
+echo [3/3] Starting Pep Lab on http://127.0.0.1:8000  ^(close this window to stop^)
 start "" http://127.0.0.1:8000
 cd backend
 py -m uvicorn api:app --host 127.0.0.1 --port 8000

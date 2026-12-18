@@ -1,4 +1,4 @@
-# PortfolioLab Web
+# Pep Lab
 
 เว็บแอปจัดสัดส่วนพอร์ตด้วยแบบจำลอง Markowitz (Mean-Variance) มีสองส่วน:
 
