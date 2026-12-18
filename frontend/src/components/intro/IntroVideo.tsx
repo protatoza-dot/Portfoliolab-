@@ -10,7 +10,7 @@ const CUT = {
 };
 
 /**
- * The 1.5-minute promo clip (Thai voice, Thai captions). Browsers block autoplay with sound, so it starts muted;
+ * The 2-minute promo clip (Thai voice, Thai captions). Browsers block autoplay with sound, so it starts muted;
  * one tap on "Turn on sound" restarts it from the beginning with sound. Reduced motion: no autoplay, poster only.
  */
 export function IntroVideo() {
