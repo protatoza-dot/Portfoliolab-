@@ -115,10 +115,6 @@
     "No match in the list. Press Enter to add “{q}”.",
     "ไม่มีในรายการ กด Enter เพื่อเพิ่ม “{q}”"
   ],
-  "limited": [
-    "limited data",
-    "ข้อมูลจำกัด"
-  ],
   "max_reached": [
     "Maximum {n} assets",
     "เลือกได้สูงสุด {n} ตัว"
@@ -226,10 +222,6 @@
   "cap_invalid": [
     "Enter an amount of at least 1, using digits only (for example 1000000).",
     "ใส่จำนวนเงินอย่างน้อย 1 เป็นตัวเลขเท่านั้น (เช่น 1000000)"
-  ],
-  "notice_limited": [
-    "{items}: Yahoo Finance has very little price history for this symbol, so a run usually fails. Remove it if that happens.",
-    "{items}: Yahoo Finance มีราคาย้อนหลังของตัวนี้น้อยมาก มักคำนวณไม่สำเร็จ ถ้าเกิดขึ้นให้เอาออก"
   ],
   "donut_caveat": [
     "Based on past prices, not a promise.",
@@ -632,8 +624,8 @@
     "เลือกหุ้น"
   ],
   "intro_step_1_b": [
-    "Search by name or symbol: US and Thai stocks, ETFs, indices, even crypto. At least two.",
-    "ค้นหาด้วยชื่อหรือชื่อย่อ ได้ทั้งหุ้นสหรัฐฯ หุ้นไทย ETF ดัชนี หรือคริปโต อย่างน้อย 2 ตัว"
+    "Search by name or symbol among thousands of stocks listed on US exchanges. At least two.",
+    "ค้นหาด้วยชื่อหรือชื่อย่อ มีหุ้นในตลาดหุ้นสหรัฐให้เลือกหลายพันตัว อย่างน้อย 2 ตัว"
   ],
   "intro_step_2_t": [
     "Enter your money",
@@ -716,12 +708,12 @@
     "จาก Yahoo Finance เป็นราคาปิดรายวันที่ปรับตามการแตกหุ้นและเงินปันผลแล้ว ตามช่วงเวลาที่คุณเลือก (ค่าเริ่มต้น 5 ปี)"
   ],
   "intro_faq_3_q": [
-    "Can I use Thai stocks?",
-    "ใช้กับหุ้นไทยได้ไหม?"
+    "Can I use Thai stocks, ETFs or crypto?",
+    "ใช้กับหุ้นไทย ETF หรือคริปโตได้ไหม?"
   ],
   "intro_faq_3_a": [
-    "Yes. Type the symbol with .BK, for example PTT.BK or CPALL.BK. Very new listings or some indices may have too little history to calculate; the app warns you before you run.",
-    "ได้ พิมพ์ชื่อย่อตามด้วย .BK เช่น PTT.BK หรือ CPALL.BK หุ้นที่เพิ่งเข้าตลาดหรือดัชนีบางตัวอาจมีประวัติราคาไม่พอให้คำนวณ แอปจะเตือนก่อนกดคำนวณ"
+    "Not at the moment. Pep Lab covers stocks listed on a US exchange, including foreign companies listed there such as TSMC. Keeping to one market means every stock is priced in US dollars and trades on the same days, so they can be compared fairly.",
+    "ตอนนี้ยังไม่ได้ Pep Lab รองรับหุ้นที่จดทะเบียนในตลาดหุ้นสหรัฐ รวมถึงบริษัทต่างชาติที่จดทะเบียนที่นั่น เช่น TSMC การใช้ตลาดเดียวทำให้หุ้นทุกตัวมีราคาเป็นดอลลาร์และมีวันซื้อขายตรงกัน จึงเทียบกันได้ตรง"
   ],
   "intro_faq_4_q": [
     "Why can a stock get 0%?",
@@ -1294,5 +1286,41 @@
   "cta_contact_short": [
     "Ask us",
     "สอบถาม"
+  ],
+  "pick_help": [
+    "Type to filter the list (largest companies first). Click × on a tag to remove it. Only stocks listed on a US exchange can be added.",
+    "พิมพ์เพื่อค้นหา (บริษัทใหญ่จะอยู่ก่อน) กด × ที่ป้ายเพื่อเอาออก เพิ่มได้เฉพาะหุ้นที่จดทะเบียนในตลาดหุ้นสหรัฐ"
+  ],
+  "pick_hint": [
+    "Search by ticker or company. Not in the suggestions (e.g. SPCX)? Type the symbol and press Enter. Any stock listed on a US exchange works; ETFs, crypto and other markets don't.",
+    "ค้นหาด้วยชื่อย่อหรือชื่อบริษัท ถ้าไม่มีในรายการแนะนำ (เช่น SPCX) พิมพ์ชื่อย่อแล้วกด Enter ใช้ได้กับหุ้นทุกตัวที่จดทะเบียนในตลาดหุ้นสหรัฐ ไม่รวม ETF คริปโต และตลาดอื่น"
+  ],
+  "pick_label": [
+    "Select US stocks",
+    "เลือกหุ้นสหรัฐ"
+  ],
+  "sec_assets": [
+    "US stocks",
+    "หุ้นสหรัฐ"
+  ],
+  "custom_placeholder": [
+    "e.g. SPCX",
+    "เช่น SPCX"
+  ],
+  "notice_not_us": [
+    "Not added: {items}. Pep Lab covers stocks listed on a US exchange only, not ETFs, crypto, indices or other markets.",
+    "ไม่ได้เพิ่ม: {items} เพราะ Pep Lab รองรับเฉพาะหุ้นที่จดทะเบียนในตลาดหุ้นสหรัฐ ไม่รวม ETF คริปโต ดัชนี และตลาดอื่น"
+  ],
+  "e_not_us": [
+    "{items} can't be used: Pep Lab covers stocks listed on a US exchange only, not ETFs, crypto, indices or other markets.",
+    "ใช้ {items} ไม่ได้ เพราะ Pep Lab รองรับเฉพาะหุ้นที่จดทะเบียนในตลาดหุ้นสหรัฐ ไม่รวม ETF คริปโต ดัชนี และตลาดอื่น"
+  ],
+  "e_short_history": [
+    "Not enough price history for {tk} in these dates: it has {n} of the {m} trading days each stock needs at minimum. This is common for newly listed stocks.",
+    "{tk} มีราคาย้อนหลังในช่วงวันที่นี้ไม่พอ: มี {n} จาก {m} วันทำการที่หุ้นแต่ละตัวต้องมีอย่างน้อย มักเกิดกับหุ้นที่เพิ่งเข้าตลาด"
+  ],
+  "g1_b": [
+    "In <b>Your settings</b>, search by ticker or company name (e.g. <b>MSFT</b>, <b>NVDA</b>, <b>JNJ</b>) and press <b>Enter</b> or click to add it. Any other stock listed on a US exchange (e.g. <b>SPCX</b>) can be typed in the same box. Click × on a tag to remove it.",
+    "ในส่วน <b>ตั้งค่าของคุณ</b> พิมพ์ค้นหาด้วยชื่อย่อหรือชื่อบริษัท (เช่น <b>MSFT</b>, <b>NVDA</b>, <b>JNJ</b>) แล้วกด <b>Enter</b> หรือคลิกเพื่อเพิ่ม หุ้นตัวอื่นที่จดทะเบียนในตลาดหุ้นสหรัฐ (เช่น <b>SPCX</b>) พิมพ์ในช่องเดียวกันได้เลย กด × ที่ป้ายเพื่อเอาออก"
   ]
 }

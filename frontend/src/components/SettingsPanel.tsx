@@ -70,7 +70,6 @@ export function SettingsPanel({ meta, settings: s, onChange, onRun, running, dem
   const canRun = s.tickers.length >= 2 && !running;
   // Warnings follow the current selection, however it got there (picker, share link, example, remove-and-run).
   const info = new Map(meta.tickers.map((u) => [u.symbol, u]));
-  const limited = s.tickers.filter((x) => info.get(x)?.limited);
   const unknown = s.tickers.filter((x) => !info.has(x));
   const fine = typeof window !== "undefined" && window.matchMedia?.("(pointer: fine)").matches;
   const mac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
@@ -128,7 +127,7 @@ export function SettingsPanel({ meta, settings: s, onChange, onRun, running, dem
         {notices.rejected.length > 0 && (
           <p className="notice notice--warn">{t("notice_invalid", { items: notices.rejected.join(", ") })}</p>
         )}
-        {limited.length > 0 && <p className="notice notice--warn">{t("notice_limited", { items: limited.join(", ") })}</p>}
+        {notices.notUs.length > 0 && <p className="notice notice--warn">{t("notice_not_us", { items: notices.notUs.join(", ") })}</p>}
         {unknown.length > 0 && <p className="notice">{t("notice_unknown", { items: unknown.join(", ") })}</p>}
         {notices.mapped.map(([a, b]) => (
           <p key={a} className="notice">{t("notice_mapped", { a, b })}</p>

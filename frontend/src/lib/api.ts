@@ -9,10 +9,12 @@ export async function fetchMeta(): Promise<Meta> {
 export interface Normalized {
   clean: string[];
   rejected: string[];
+  /** Valid symbols the app does not cover: ETFs, crypto, indices, other markets. */
+  notUs: string[];
   mapped: [string, string][];
 }
 
-/** Same rules as the Streamlit app (portfolio_core.normalize_tickers): case, aliases, validity, duplicates. */
+/** Case, aliases, validity and duplicates (portfolio_core.normalize_tickers), then US-listed stocks only. */
 export async function normalize(items: string[]): Promise<Normalized> {
   const r = await fetch("/api/normalize", {
     method: "POST",

@@ -27,13 +27,13 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 import portfolio_core as core
+from us_stocks import US_STOCKS, split_us
 
 app = FastAPI(title="Pep Lab API", docs_url="/api/docs", openapi_url="/api/openapi.json")
 app.add_middleware(GZipMiddleware, minimum_size=1024)
 
 CACHE_TTL = 3600            # seconds: the same one-hour cache as the Streamlit app
 CHART_POINTS = 420          # rebased price series are thinned to about this many points for the chart
-LIMITED_DATA = {"^SET.BK"}  # Yahoo currently returns almost no history for these symbols
 
 _cache: dict[tuple, tuple[float, pd.DataFrame, dict]] = {}
 _cache_lock = threading.Lock()
@@ -64,7 +64,7 @@ def meta():
     today = date.today()
     return {
         "tickers": [
-            {"symbol": s, "name": n, "limited": s in LIMITED_DATA} for s, n in core.TICKER_UNIVERSE.items()
+            {"symbol": s, "name": n} for s, n in core.TICKER_UNIVERSE.items() if s in US_STOCKS
         ],
         "aliases": core.TICKER_ALIASES,
         "defaults": {
@@ -86,9 +86,11 @@ class NormalizeIn(BaseModel):
 
 @app.post("/api/normalize")
 def normalize(body: NormalizeIn):
-    """Exactly the Streamlit app's rules: split, upper-case, aliases (SPX -> ^GSPC), validity, de-duplication."""
+    """The core's rules (split, upper-case, aliases such as TSMC -> TSM, de-duplication), then US-listed stocks only."""
     clean, rejected = core.normalize_tickers(body.items)
-    return {"clean": clean, "rejected": rejected, "mapped": core.alias_hits(body.items)}
+    clean, not_us = split_us(clean)
+    mapped = [(typed, symbol) for typed, symbol in core.alias_hits(body.items) if symbol in clean]
+    return {"clean": clean, "rejected": rejected, "notUs": not_us, "mapped": mapped}
 
 
 # --------------------------------------------------------------------------- #
@@ -127,6 +129,9 @@ def run_optimization(body: OptimizeIn):
     try:
         yield _sse("step", {"step": "validate"})
         tickers, _rejected = core.normalize_tickers(body.tickers)
+        _, not_us = split_us(tickers)                            # e.g. an old shared link with PTT.BK or BTC-USD
+        if not_us:
+            raise core.InputError("e_not_us", items=", ".join(not_us), culprits=not_us)
         core.validate_inputs(tickers, body.start, body.end)
 
         yield _sse("step", {"step": "download"})

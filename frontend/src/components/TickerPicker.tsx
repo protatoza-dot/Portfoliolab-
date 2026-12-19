@@ -37,8 +37,8 @@ export function TickerPicker({ universe, value, max, onChange }: Props) {
   const exact = matches.some((m) => m.symbol === q);
   // "COCA" finds KO by company name: the query is a name, so offering "Add COCA" as a symbol is noise.
   const nameOnly = matches.length > 0 && matches.every((m) => !m.symbol.includes(q));
-  const options: { symbol: string; label: string; custom?: boolean; limited?: boolean }[] = [
-    ...matches.map((m) => ({ symbol: m.symbol, label: m.name, limited: m.limited })),
+  const options: { symbol: string; label: string; custom?: boolean }[] = [
+    ...matches.map((m) => ({ symbol: m.symbol, label: m.name })),
     ...(q && !exact && !nameOnly && !value.includes(q)
       ? [{ symbol: q, label: t("add_symbol_unlisted", { sym: q }), custom: true }]
       : []),
@@ -48,13 +48,7 @@ export function TickerPicker({ universe, value, max, onChange }: Props) {
   async function add(symbol: string) {
     if (full) return;
     const res = await normalize([...value, symbol]).catch(() => null);
-    // A symbol with too little history is still allowed, but the warning comes before the run, not after it fails.
-    if (res)
-      onChange(res.clean, {
-        rejected: res.rejected,
-        mapped: res.mapped,
-        limited: res.clean.filter((s) => names[s]?.limited),
-      });
+    if (res) onChange(res.clean, { rejected: res.rejected, notUs: res.notUs, mapped: res.mapped });
     setQuery("");
     setActive(0);
     inputRef.current?.focus();
@@ -62,7 +56,7 @@ export function TickerPicker({ universe, value, max, onChange }: Props) {
 
   function remove(symbol: string) {
     const next = value.filter((v) => v !== symbol);
-    onChange(next, { rejected: [], mapped: [], limited: next.filter((s) => names[s]?.limited) });
+    onChange(next, { rejected: [], notUs: [], mapped: [] });
     // Keyboard users keep their place in the search box; on touch screens, don't pop the keyboard up.
     if (!window.matchMedia("(pointer: coarse)").matches) inputRef.current?.focus();
   }
@@ -100,7 +94,7 @@ export function TickerPicker({ universe, value, max, onChange }: Props) {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.85 }}
               transition={{ duration: 0.18 }}
-              className={`chip${names[sym]?.limited ? " chip--warn" : ""}`}
+              className="chip"
               title={names[sym]?.name || sym}
             >
               <span className="chip__sym">{sym}</span>
@@ -156,7 +150,6 @@ export function TickerPicker({ universe, value, max, onChange }: Props) {
                   <>
                     <span className="combo__sym">{o.symbol}</span>
                     <span className="combo__name">{o.label}</span>
-                    {o.limited && <span className="tag tag--warn">{t("limited")}</span>}
                   </>
                 )}
               </li>

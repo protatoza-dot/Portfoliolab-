@@ -206,7 +206,7 @@ export default function Intro() {
                 <h3 className="flow__title">{t("intro_step_1_t")}</h3>
                 <p className="flow__body">{t("intro_step_1_b")}</p>
                 <span className="flow__ui" aria-hidden>
-                  {["AAPL", "NVDA", "PTT.BK"].map((s) => (
+                  {["AAPL", "NVDA", "TSLA"].map((s) => (
                     <span key={s} className="chip"><span className="chip__sym">{s}</span></span>
                   ))}
                   <span className="flow__search"><IconSearch size={15} /> {t("intro_flow_search")}</span>

@@ -20,17 +20,16 @@ export interface Plan {
 }
 export type Step = "validate" | "download" | "returns" | "solve";
 
-/** Messages from the ticker picker: rejected input, alias swaps, and symbols with too little history to run. */
+/** Messages from the ticker picker: rejected input, symbols not listed in the US, and alias swaps. */
 export interface Notices {
   rejected: string[];
+  notUs: string[];
   mapped: [string, string][];
-  limited: string[];
 }
 
 export interface TickerInfo {
   symbol: string;
   name: string;
-  limited: boolean;
 }
 
 export interface Meta {

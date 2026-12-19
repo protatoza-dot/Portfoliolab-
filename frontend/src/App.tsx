@@ -49,7 +49,7 @@ export default function App() {
   const [theme, setTheme] = useState<Theme>(readTheme);
   const [guideOpen, setGuideOpen] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
-  const [notices, setNotices] = useState<Notices>({ rejected: [], mapped: [], limited: [] });
+  const [notices, setNotices] = useState<Notices>({ rejected: [], notUs: [], mapped: [] });
   // My plan (4th tab): read from the share link once the settings are known; written back with them.
   const [plan, setPlan] = useState<Plan | null>(null);
   // My plan's headline numbers (computed in PlanView), shown in the band while that tab is open.
