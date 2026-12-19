@@ -348,7 +348,7 @@
   "intro_faq_4_q": "Why can a stock get 0%?",
   "intro_faq_4_a": "Because, on past prices, the mix was already balanced without it: adding it would not have improved return per risk (or lowered swings). It is not a verdict on the company.",
   "intro_faq_5_q": "Does it cost anything or keep my data?",
-  "intro_faq_5_a": "It's free and has no accounts. Your settings are saved in the page link (so you can share them) and in your own browser. To calculate, the server receives the stock symbols and dates you chose, nothing that identifies you.",
+  "intro_faq_5_a": "It's free, with no accounts and no user database. Your settings and any amounts you enter are kept in the page link, so you can share them. Your browser remembers only display choices such as language and theme. To calculate, the server receives your stock symbols, dates and risk-free rate. The link, including the amounts in it, can also reach the server, for example when you open or refresh it, and may appear in its request log. Company logos load from an outside service, which sees the stock symbols.",
   "intro_close_title": "See how your money would split",
   "intro_close_lead": "It takes about a minute. The app opens with an example portfolio you can change.",
   "intro_demo_tag": "Example · real past prices",
